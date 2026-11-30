@@ -10,6 +10,8 @@ export default class Remove extends Action {
     this.id = 'remove'
     this.title = title
     this.className = 'esri-icon-remove'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'trash'
     this.group = ACTION_INDEXES.Remove
     this.widget = widget
     this.icon = <TrashOutlined />

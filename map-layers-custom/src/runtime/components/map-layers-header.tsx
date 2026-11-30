@@ -18,6 +18,8 @@ import { buildLayerCsv } from '../lib/layer-csv'
 import { buildSearchIndex, type SearchIndex } from '../lib/search-index'
 import type { PresetViewProp } from './layer-views'
 import { getFavorites, subscribeFavorites } from '../lib/favorites'
+import { captureVisibility, clearUndo, peekUndo, popUndo, pushUndo, recordUndo, restoreVisibility, subscribeUndo } from '../lib/visibility-history'
+import { collectTargets, countInView, inViewTotal, keepInView, type CountFn } from '../lib/in-view'
 
 interface MapLayersHeaderProps {
     theme: IMThemeVariables
@@ -64,6 +66,54 @@ interface MapLayersHeaderProps {
     enableImagery?: boolean
     imageryIndexUrl?: string
     onImageryAdded?: (name: string) => void
+    // Undo button for changes that switch many layers at once.
+    enableUndo?: boolean
+    onUndo?: (label: string) => void
+    // "Show layers in view only" in the batch menu. onInViewCounts hands the widget the
+    // feature count per layer (null when the filter is off) so it can show them in the names.
+    enableInView?: boolean
+    onInViewCounts?: (counts: Map<any, number | null> | null) => void
+    onInViewToggled?: (on: boolean) => void
+}
+
+// Most layers asked per pass of "Show layers in view only". Layers past it stay listed.
+const IN_VIEW_MAX = 200
+// Count requests running at once, so a big map service is not hit with hundreds together.
+const IN_VIEW_CONCURRENCY = 4
+// Wait after the map stops moving before asking again.
+const IN_VIEW_SETTLE_MS = 1200
+
+// A map service sublayer is counted through a feature layer made from it, kept for reuse.
+const sublayerFeatureLayers = new WeakMap<any, any>()
+
+// The count request for one layer and extent, or null when the layer cannot be asked
+// (groups, tiles, imagery, WMS).
+const countFnFor = (layer: any, extent: any): CountFn | null => {
+    if (!layer || layer.declaredClass === 'esri.layers.GroupLayer') return null
+    const buildQuery = (source: any): any => {
+        const q: any = typeof source.createQuery === 'function' ? source.createQuery() : {}
+        q.geometry = extent
+        q.spatialRelationship = 'intersects'
+        return q
+    }
+    if (typeof layer.queryFeatureCount === 'function') {
+        return () => layer.queryFeatureCount(buildQuery(layer))
+    }
+    if (typeof layer.createFeatureLayer === 'function') {
+        return async () => {
+            let featureLayer = sublayerFeatureLayers.get(layer)
+            if (!featureLayer) {
+                featureLayer = await layer.createFeatureLayer()
+                if (!featureLayer || typeof featureLayer.queryFeatureCount !== 'function') throw new Error('not a feature sublayer')
+                sublayerFeatureLayers.set(layer, featureLayer)
+            }
+            const q = buildQuery(featureLayer)
+            // The sublayer's filter can change after the feature layer was made (categories, Filter widget).
+            if (typeof layer.definitionExpression === 'string' && layer.definitionExpression) q.where = layer.definitionExpression
+            return featureLayer.queryFeatureCount(q)
+        }
+    }
+    return null
 }
 
 const getStyle = (theme: IMThemeVariables) => {
@@ -134,15 +184,17 @@ const itemMatches = (item: any, needle: string, index: SearchIndex | null): bool
     return false
 }
 
-const buildFilterPredicate = (searchContent: string, visibleOnly: boolean, index: SearchIndex | null, favorites: Set<string> | null) => {
+const buildFilterPredicate = (searchContent: string, visibleOnly: boolean, index: SearchIndex | null, favorites: Set<string> | null, inView: Map<any, number | null> | null = null) => {
     const needle = (searchContent || '').toLowerCase()
-    if (!needle && !visibleOnly && !favorites) {
+    if (!needle && !visibleOnly && !favorites && !inView) {
         return null
     }
     return (item) => {
         if (!item) {
             return true
         }
+        // Layers with nothing in the current map extent go; groups stay for any child that stays.
+        if (inView && !keepInView(item, inView)) return false
         if (favorites) {
             // A group stays when any descendant is a favorite, so the star is reachable.
             const hasFav = (it: any): boolean => {
@@ -198,7 +250,8 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
         enableAddLayer = false, enableMasterOpacity = false, enableBasemapSwitcher = false,
         enableLegendPanel = false, onHelp, helpLabel, enableShareLink = false, onLinkCopied,
         searchDescriptions = false, enableLayerCsv = false, onCsvExported, presets = [], onApplyPreset,
-        enableFavorites = false, enableImagery = false, imageryIndexUrl, onImageryAdded
+        enableFavorites = false, enableImagery = false, imageryIndexUrl, onImageryAdded,
+        enableUndo = false, onUndo, enableInView = false, onInViewCounts, onInViewToggled
     } = props
 
     const translate = hooks.useTranslation(message)
@@ -215,6 +268,15 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
     const [linkNote, setLinkNote] = useState<string>('')
     // Description and tag text per layer for the deep search; null until built.
     const [searchIndex, setSearchIndex] = useState<SearchIndex | null>(null)
+    // "Show layers in view only": the switch, the last counts, and whether a pass is running.
+    const [inViewOnly, setInViewOnly] = useState(false)
+    const [inViewCounts, setInViewCounts] = useState<Map<any, number | null> | null>(null)
+    const [inViewBusy, setInViewBusy] = useState(false)
+    const [inViewSkipped, setInViewSkipped] = useState(0)
+    const onInViewCountsRef = useRef(onInViewCounts)
+    onInViewCountsRef.current = onInViewCounts
+    // The change the Undo button would reverse (its label), or null when there is none.
+    const [undoLabel, setUndoLabel] = useState<string | null>(null)
     const originalExpandStatesRef = useRef<Map<any, boolean>>(new Map())
     const hadActiveSearchRef = useRef(false)
     useEffect(() => {
@@ -225,6 +287,7 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
             setSearchInput('')
             setVisibleOnly(false)
             setFavoritesOnly(false)
+            setInViewOnly(false)
             setMatchCount(null)
         }
         window.addEventListener('exb-layer-list-reveal', reveal)
@@ -319,9 +382,12 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
                 }
             }
             const jimuMapView = MapViewManager.getInstance().getJimuMapViewById(jimuMapViewId)
-            toggleVisible(jimuMapView.getAllJimuLayerViews(), visible)
+            const label = translate(visible ? 'turnOnAllLayers' : 'turnOffAllLayers')
+            recordUndo(widgetId, (jimuMapView?.view as any)?.map?.allLayers, label, () => {
+                toggleVisible(jimuMapView.getAllJimuLayerViews(), visible)
+            })
         }
-    }, [jimuMapViewId])
+    }, [jimuMapViewId, widgetId, translate])
 
     const onExpandAllLayersClickGenerator = useCallback((expand: boolean) => {
         return () => {
@@ -448,13 +514,92 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
         const allLayers: any = view?.map?.allLayers
         const snap = defaultVisibilityRef.current
         if (!allLayers || !snap || snap.size === 0) return
-        allLayers.forEach((layer: any) => {
-            if (typeof layer?.visible !== 'boolean') return
-            if (snap.has(layer.id)) {
-                layer.visible = snap.get(layer.id)
-            }
+        recordUndo(widgetId, allLayers, translate('resetVisibility'), () => {
+            allLayers.forEach((layer: any) => {
+                if (typeof layer?.visible !== 'boolean') return
+                if (snap.has(layer.id)) {
+                    layer.visible = snap.get(layer.id)
+                }
+            })
         })
-    }, [resolveView])
+    }, [resolveView, widgetId, translate])
+
+    // ---- Undo ----
+    // Follows this widget's undo stack; a different map view starts with an empty one.
+    useEffect(() => {
+        if (!widgetId) return
+        setUndoLabel(peekUndo(widgetId))
+        const off = subscribeUndo((id: string) => { if (id === widgetId) setUndoLabel(peekUndo(widgetId)) })
+        return () => { off(); clearUndo(widgetId) }
+    }, [widgetId, jimuMapViewId])
+
+    const onUndoClick = useCallback(() => {
+        const snapshot = popUndo(widgetId)
+        if (!snapshot) return
+        restoreVisibility(snapshot)
+        setLinkNote(translate('undoDone'))
+        window.setTimeout(() => { setLinkNote('') }, 2500)
+        onUndo && onUndo(snapshot.label)
+    }, [widgetId, translate, onUndo])
+
+    // ---- Show layers in view only ----
+    // While the switch is on: count once now, then again each time the map stops moving.
+    useEffect(() => {
+        if (!enableInView || !inViewOnly) {
+            setInViewCounts(null)
+            setInViewBusy(false)
+            setInViewSkipped(0)
+            onInViewCountsRef.current && onInViewCountsRef.current(null)
+            return
+        }
+        const view: any = resolveView()
+        const list: any = layerListRef.current
+        if (!view || !list?.operationalItems) return
+        let cancelled = false
+        let timer: any = null
+        let runId = 0
+        const run = () => {
+            const id = ++runId
+            const extent = view.extent
+            if (!extent) return
+            setInViewBusy(true)
+            const targets = collectTargets(list.operationalItems, (layer: any) => countFnFor(layer, extent))
+            countInView(targets, { concurrency: IN_VIEW_CONCURRENCY, max: IN_VIEW_MAX, isCancelled: () => cancelled || id !== runId })
+                .then((result) => {
+                    if (cancelled || id !== runId) return
+                    setInViewCounts(result.counts)
+                    setInViewSkipped(result.skipped)
+                    setInViewBusy(false)
+                    onInViewCountsRef.current && onInViewCountsRef.current(result.counts)
+                })
+                .catch(() => { if (!cancelled && id === runId) setInViewBusy(false) })
+        }
+        run()
+        let handle: any = null
+        try {
+            handle = view.watch('stationary', (stationary: boolean) => {
+                if (!stationary) return
+                if (timer) window.clearTimeout(timer)
+                timer = window.setTimeout(run, IN_VIEW_SETTLE_MS)
+            })
+        } catch (e) { /* the counts stay as of when the filter was switched on */ }
+        return () => {
+            cancelled = true
+            if (timer) window.clearTimeout(timer)
+            try { handle && handle.remove() } catch (e) { /* noop */ }
+        }
+    }, [enableInView, inViewOnly, headerKey, resolveView, layerListRef])
+
+    // The names lose their counts when the header goes away.
+    useEffect(() => {
+        return () => { onInViewCountsRef.current && onInViewCountsRef.current(null) }
+    }, [])
+
+    const onToggleInView = useCallback(() => {
+        const next = !inViewOnly
+        setInViewOnly(next)
+        onInViewToggled && onInViewToggled(next)
+    }, [inViewOnly, onInViewToggled])
 
     // Live visibility counter + default-visibility snapshot. Re-binds when the
     // view changes (headerKey) or the map's layer collection changes.
@@ -506,7 +651,8 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
     }, [showLayerCount, enableBatchOption, headerKey, resolveView, computeCounts])
 
     useEffect(() => {
-        const filterActive = searchInput !== '' || visibleOnly || (enableFavorites && favoritesOnly)
+        const inView = (enableInView && inViewOnly) ? inViewCounts : null
+        const filterActive = searchInput !== '' || visibleOnly || (enableFavorites && favoritesOnly) || !!inView
 
         // No active filter: clear predicate and restore the pre-filter tree state.
         if (!filterActive) {
@@ -529,7 +675,7 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
         }
 
         const favorites = (enableFavorites && favoritesOnly) ? getFavorites(widgetId) : null
-        const predicate = buildFilterPredicate(searchInput, visibleOnly, searchIndex, favorites)
+        const predicate = buildFilterPredicate(searchInput, visibleOnly, searchIndex, favorites, inView)
         layerListRef.current && (layerListRef.current.filterPredicate = predicate)
         tableListRef.current && (tableListRef.current.filterPredicate = predicate)
 
@@ -541,7 +687,7 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
         } else {
             setMatchCount(null)
         }
-    }, [layerListRef, searchInput, visibleOnly, tableListRef, saveExpandStates, restoreExpandStates, resolveView, searchIndex, enableFavorites, favoritesOnly, favTick, widgetId])
+    }, [layerListRef, searchInput, visibleOnly, tableListRef, saveExpandStates, restoreExpandStates, resolveView, searchIndex, enableFavorites, favoritesOnly, favTick, widgetId, enableInView, inViewOnly, inViewCounts])
 
     useEffect(() => {
         // Close the search input box when disable searching
@@ -564,6 +710,18 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
 
     const placeholder = (filterPlaceholder && filterPlaceholder.trim()) || translate('filterLayers')
     const countLabel = `${counts.visible} / ${counts.total}`
+    const showUndo = enableUndo && isMapWidgetMode && undoLabel !== null
+    const undoTitle = `${translate('undoChange')}: ${undoLabel ?? ''}`
+    const showInView = enableInView && isMapWidgetMode
+    // "Checking layers..." while a pass runs, then "12 in view" (plus a note when the cap was hit).
+    let inViewNote = ''
+    if (showInView && inViewOnly) {
+        if (inViewBusy && !inViewCounts) inViewNote = translate('inViewChecking')
+        else if (inViewCounts) {
+            inViewNote = translate('inViewSummary').replace('{n}', String(inViewTotal(inViewCounts)))
+            if (inViewSkipped > 0) inViewNote += ` (${translate('inViewPartial').replace('{max}', String(IN_VIEW_MAX))})`
+        }
+    }
 
     return (
         <div className='map-layers-header d-flex justify-content-between align-items-center p-1' css={getStyle(theme)}>
@@ -592,10 +750,20 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
                 {linkNote !== '' &&
                     <span className='map-layers-match-count' role='status' aria-live='polite'>{linkNote}</span>
                 }
+                {inViewNote !== '' &&
+                    <span className='map-layers-match-count' role='status' aria-live='polite'>{inViewNote}</span>
+                }
                 {(isSearchOpen && enableSearch && matchCount !== null) &&
-                    <span className='map-layers-match-count'>
+                    <span className='map-layers-match-count' role='status' aria-live='polite'>
                         {`${matchCount} ${translate('matches')}`}
                     </span>
+                }
+                {showUndo &&
+                    <Tooltip role='tooltip' title={undoTitle} placement='top'>
+                        <Button color='inherit' variant='text' className='map-layers-undo-btn' icon onClick={onUndoClick} aria-label={undoTitle}>
+                            <CalciteIcon icon='undo' scale='s' />
+                        </Button>
+                    </Tooltip>
                 }
                 {(enableBatchOption && !(isSearchOpen && enableSearch)) &&
                     <Dropdown className='map-layers-batch-action-dropdown' aria-label={translate("batchOptions")}>
@@ -620,6 +788,11 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
                                         {enableFavorites &&
                                             <DropdownItem active={favoritesOnly} onClick={() => { setFavoritesOnly(!favoritesOnly) }}>
                                                 {favoritesOnly ? translate('showAllLayers') : translate('showFavoritesOnly')}
+                                            </DropdownItem>
+                                        }
+                                        {showInView &&
+                                            <DropdownItem active={inViewOnly} onClick={onToggleInView}>
+                                                {inViewOnly ? translate('showAllLayers') : translate('showInViewOnly')}
                                             </DropdownItem>
                                         }
                                         <DropdownItem divider></DropdownItem>

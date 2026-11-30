@@ -69,6 +69,10 @@ export function styleListShadowRoot (root: any): void {
  */
 export function applyVisibleToggleColor (root: ParentNode, useTickBoxes: boolean): void {
   try {
+    // Nothing to color and nothing to undo: skip the walk (it runs on every list redraw).
+    const marked = root as any
+    if (!useTickBoxes && !marked.__mlcTickColored) return
+    marked.__mlcTickColored = useTickBoxes
     const color = 'var(--sys-color-action-selected)'
     root.querySelectorAll<HTMLElement>('calcite-action.esri-layer-list__visible-toggle').forEach((el) => {
       if (useTickBoxes) {

@@ -111,6 +111,8 @@ export default class Spotlight extends Action {
     this.id = 'spotlight-layer'
     this.title = title
     this.className = 'esri-icon-lightbulb'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'lightbulb'
     this.group = ACTION_INDEXES.Spotlight
     this.widget = widget
   }

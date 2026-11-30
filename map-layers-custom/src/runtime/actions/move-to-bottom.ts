@@ -10,6 +10,8 @@ export default class MoveToBottom extends Action {
     this.id = 'move-to-bottom'
     this.title = title
     this.className = 'esri-icon-down-arrow'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'chevrons-down'
     this.group = ACTION_INDEXES.MoveBottom
     this.widget = widget
   }

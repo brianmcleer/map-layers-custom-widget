@@ -11,6 +11,7 @@ export default class Transparency extends Action {
     this.id = 'transparency'
     this.title = title
     this.className = 'esri-icon-sliders-horizontal'
+    this.iconName = 'sliders-horizontal'
     this.group = ACTION_INDEXES.Transparency
     this.widget = widget
     this.icon = <TransparencyOutlined />

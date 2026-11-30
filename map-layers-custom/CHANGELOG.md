@@ -2,6 +2,46 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.54.0 (2026-11-30)
+
+- Added: **favorites and saved views follow signed-in users** (`roamUserData`, under Enhanced options, off by default). The lists still live in the browser first, so nothing changes signed out, offline, or on a portal without the store. When the switch is on and the user is signed in, each list is copied to one row of a hosted table and read back on the next page load, on any computer. The newer copy wins whole (so a delete sticks); a browser that already had stars or views before the switch was turned on is merged with the stored row instead of replaced. Changes are sent about a second and a half after they are made.
+- The store is a hosted table found the way the Beacon sink is: a portal item with the typeKeyword `exb-user-data-store`. `user_data_store_setup.py` (beside `beacon_sink_setup.py`) creates it: shared with the organization only, Create, Query and Update, editor tracking with ownership-based access control so a user reads and changes only their own rows. The item owner and portal administrators can see every row. A row holds the user name, app id, widget id, kind and the list itself; nothing else. A hosted table was chosen over an item in each user's content because Viewer user types cannot create items.
+- Not used for anonymous users or in the builder's design mode. A list larger than 100,000 characters is not sent (reported to the beacon once as `roam-too-big`).
+- `src/runtime/lib/user-data.ts` (pure, tested in `tests/user-data.test.cjs`), `src/runtime/features/roaming.ts`. `favorites.ts` and `layer-views.tsx` now record the time of each change beside the list.
+- Help guide: with roaming on, Where things live says the lists follow a signed-in user. Tests gain a `roaming` flag.
+- Tests: `help-consistency` pins for `HelpPopup.tsx` and `FirstRunHint.tsx` updated. Both copies have carried the exb-i18n wire lines since 2026-10-09 and the test had been failing since; the difference from the earlier pins is those lines only (checked for `HelpPopup.tsx` against the 2026-10-08 backup).
+- Not yet run against a portal. Try it on the test portal before turning it on in a production app.
+
+## 1.53.0 (2026-11-30)
+
+No change in behavior. The two big files were split so a change to one feature no longer means editing a 118 KB class.
+
+- Changed: `src/runtime/widget.tsx` went from 118 KB to 73 KB. Forty-three methods moved, code unchanged, into `src/runtime/features/`: `layer-telemetry.ts` (on/off rows, broken layer reports, status heartbeat), `layer-health.ts`, `layer-names.ts` (clean names, translation, marks), `pick-one.ts`, `categories.ts`, `visibility-watchers.ts` (parents on, groups open, layers moved out of a group), `share-link.ts`, `bridge.ts` and `help-features.ts`. Each function takes the widget instance; the widget keeps a one-line method of the same name that calls it, so nothing that calls the widget changed.
+- Changed: `src/setting/setting.tsx` went from 66 KB to 27 KB the same way. Thirty-two members moved into `src/setting/sections/`: `settings-xml.ts`, `customize-layers.tsx`, `pick-one.tsx`, `categories.tsx`, `preset-views.tsx`, `layer-names.tsx` and `enhanced-options.tsx`. The one edit to moved code: the XML export and import read the portable key list through the panel instance instead of the class name.
+- Added: `src/runtime/load-status.ts` holds the `LoadStatus` enum so feature modules can read it without importing `widget.tsx`. `widget.tsx` still exports it.
+- The move was done by script from the syntax tree (method text copied, `this` replaced by the instance), then type checked against the editor shims with no new errors.
+
+## 1.52.0 (2026-11-30)
+
+- Added: **Undo** (`enableUndo`, under Enhanced options, off by default). A curved-arrow button appears in the bar after a change that switches many layers at once: turn all on or off, reset to default visibility, a preset view, a saved view, or Solo. One click puts every layer and sublayer back; it steps back through the last ten changes. Single ticks are not recorded, and Layer focus keeps its own Exit focus card. The stack is per widget and is dropped when the map view changes. `src/runtime/lib/visibility-history.ts` (pure, tested in `tests/visibility-history.test.cjs`). Beacon `undo` with the label of the change.
+- Added: **Show layers in view only** (`enableInViewFilter`, under Enhanced options, off by default, needs batch options). A batch menu item that lists only the layers with features in the current map extent and shows the count after each name, `Parcels (124)`. Counts again about a second after the map stops moving. Cost: one count request per layer per pass, four at a time, 200 layers at most; layers past the cap, layers that cannot be queried (tiles, imagery, WMS) and failed requests stay listed. Map service sublayers are counted through `createFeatureLayer()` when the sublayer has no count method of its own, and the sublayer's current filter is honored. `src/runtime/lib/in-view.ts` (pure, tested in `tests/in-view.test.cjs`); the count mark is part of `lib/display-title.ts`. Beacon `in-view-filter` when switched on.
+- Keyboard and screen reader pass, by code review: closing a layer's options menu from the keyboard now returns focus to the options button itself when the button holds nothing else focusable (before, focus could be dropped); the match count beside the filter box is announced (`role="status"`), as are the Undo and in-view notes; the Undo button has a spoken name that includes the change it reverses. The options menu no longer sets state after it has closed while its data actions were still loading (same guard as Esri's 1.21 widget). Not yet walked through with a screen reader.
+- Help guide: bar line for Undo, find and troubleshooting lines for layers in view. Tests gain `undo` and `inView` flags and two control names.
+
+## 1.51.2 (2026-11-30)
+
+Follow-up to 1.51.1, so a blank row button cannot ship again.
+
+- Added: `tests/list-actions.test.cjs`. Fails if any action class lacks a Calcite `iconName`, if the options button is not the `ellipsis` icon, or if a row's action sections come out without icons. The row's action sections are now built in `src/runtime/lib/list-item-actions.ts` (pure, no Experience Builder imports) so the test runs under node. It checks what the widget hands the list component, not the drawn row; the drawn row still needs a look in the browser.
+- Changed: the five menu-only actions (labels, popup, transparency, visibility range, change symbol) carry an `iconName` too, so every action has one.
+- Changed: the tick-box color pass inside the layer list's shadow root runs at most once per frame instead of once per row redraw, and is skipped when tick boxes are off. Matters on map services with hundreds of sublayers.
+- Removed: the element and class rules for list rows in `lib/style.ts`. They stopped matching when the list moved into a shadow root in 1.51.0; the working copies are in `lib/list-components.ts`.
+- Checked, no change needed: the attribute category panel (inline styles on its own element), the row highlight in `lib/layer-bridge.ts` (already searches the shadow roots), the category panel button (already a Calcite icon).
+
+## 1.51.1 (2026-11-30)
+
+- Fixed: the options (three dot) button on each layer and table row was blank after 1.51.0, so the layer menu could not be opened. The `arcgis-layer-list` and `arcgis-table-list` components draw an action from its Calcite `icon` name; the `esri-icon-*` class the widget classes used does nothing inside the shadow root. Every action now carries an `iconName` (`ellipsis` for the options button) and the list item callback passes it as `icon`, the same way Esri's Map Layers widget does in Experience Builder 1.21.
+
 ## 1.51.0 (2026-11-23)
 
 - Changed: the layer list, table list, legend panel and visibility range slider now use the Maps SDK `arcgis-layer-list`, `arcgis-table-list`, `arcgis-legend` and `arcgis-scale-range-slider` components instead of the `LayerList`, `TableList`, `Legend` and `ScaleRangeSlider` widget classes. Reason: Esri deprecated the widgets in the ArcGIS Maps SDK for JavaScript at version 5.0 and plans to remove them as early as Q1 2027, so anything built on them stops working on an Experience Builder release that ships without them. See [Deprecation: Widgets in ArcGIS Maps SDK for JavaScript](https://support.esri.com/en-us/knowledge-base/deprecation-widgets-in-arcgis-maps-sdk-for-javascript-000040437).

@@ -11,6 +11,8 @@ export default class MoveOutOfGroup extends Action {
     this.id = 'move-out-of-group'
     this.title = title
     this.className = 'esri-icon-up'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'arrow-left'
     this.group = ACTION_INDEXES.MoveOut
     this.widget = widget
   }

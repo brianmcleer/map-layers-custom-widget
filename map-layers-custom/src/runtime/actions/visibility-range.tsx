@@ -11,6 +11,7 @@ export default class VisibilityRange extends Action {
     this.id = 'visibility-range'
     this.title = title
     this.className = 'esri-icon-sliders-horizontal'
+    this.iconName = 'sliders-horizontal'
     this.group = ACTION_INDEXES.VisibilityRange
     this.widget = widget
     this.icon = <RangeOutlined />

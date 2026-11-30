@@ -13,6 +13,8 @@ export default class Favorite extends Action {
     super()
     this.id = 'favorite'
     this.className = 'esri-icon-favorites'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'star'
     this.group = ACTION_INDEXES.Favorite
     this.widget = widget
     this.titleAdd = titleAdd

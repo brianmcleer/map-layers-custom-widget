@@ -10,6 +10,8 @@ export default class ZoomToScale extends Action {
     this.id = 'zoom-to-scale'
     this.title = title
     this.className = 'esri-icon-zoom-in-magnifying-glass'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'magnifying-glass-plus'
     this.group = ACTION_INDEXES.ZoomToScale
     this.widget = widget
   }

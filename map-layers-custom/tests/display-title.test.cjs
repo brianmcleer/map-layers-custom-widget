@@ -38,6 +38,8 @@ test('decorateTitle: star first, then the service note', () => {
   assert.equal(dt.decorateTitle('Parcels', {}), 'Parcels')
   assert.equal(dt.decorateTitle('Parcels', { favorite: true }), '★ Parcels')
   assert.equal(dt.decorateTitle('Parcels', { favorite: true, unavailable: 'service not answering' }), '★ Parcels (service not answering)')
+  assert.equal(dt.decorateTitle('Parcels', { count: 0 }), 'Parcels (0)')
+  assert.equal(dt.decorateTitle('Parcels', { favorite: true, count: 124, unavailable: 'service not answering' }), '★ Parcels (124) (service not answering)')
 })
 
 const eli = loadTs('src/runtime/lib/eli.ts')

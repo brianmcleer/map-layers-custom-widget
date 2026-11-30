@@ -11,6 +11,7 @@ export default class Leabel extends Action {
     super()
     this.id = 'label'
     this.className = 'esri-icon-labels label-action-title'
+    this.iconName = 'label'
     this.group = ACTION_INDEXES.Label
     this.widget = widget
     this.titleShow = titleShow

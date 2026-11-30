@@ -10,6 +10,8 @@ export default class CopyUrl extends Action {
     this.id = 'copy-url'
     this.title = title
     this.className = 'esri-icon-link'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'link'
     this.group = ACTION_INDEXES.CopyUrl
     this.widget = widget
   }

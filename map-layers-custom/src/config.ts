@@ -112,6 +112,19 @@ export interface Config {
   layerNameOverrides?: { [english: string]: { [locale: string]: string } }
   // Star layers from the layer menu (per browser) and filter the list to them.
   enableFavorites?: boolean
+  // An Undo button in the bar after a change that switches many layers at once: turn all
+  // on or off, reset, a preset or saved view, Solo. Steps back through the last ten.
+  enableUndo?: boolean
+  // Batch options gains "Show layers in view only": lists only the layers with features in
+  // the current map extent and shows the count after each name. One count request per
+  // layer (up to 200, four at a time) each time the map stops moving while it is on.
+  // Needs layerBatchOptions.
+  enableInViewFilter?: boolean
+  // Signed-in users' favorites and saved views are copied to the user data store (a hosted
+  // table on the app's portal tagged exb-user-data-store, made by user_data_store_setup.py)
+  // so they follow the user to other computers. Anonymous users, and portals without the
+  // store, keep using the browser's storage. Needs enableFavorites or enableLayerViews.
+  roamUserData?: boolean
   // Add layer panel gains an "Imagery nearby" tab fed by the OSM Editor Layer Index.
   enableImageryIndex?: boolean
   // Where the index is read from; defaults to the osmlab GitHub Pages copy.

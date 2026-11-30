@@ -12,6 +12,8 @@ export default class LayerDetails extends Action {
     this.id = 'layer-details'
     this.title = title
     this.className = 'esri-icon-documentation'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'file-text'
     this.group = ACTION_INDEXES.Details
     this.widget = widget
   }

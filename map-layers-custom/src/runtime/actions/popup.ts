@@ -19,6 +19,7 @@ export default class Popup extends Action {
     super()
     this.id = 'popup'
     this.className = 'esri-icon-configure-popup'
+    this.iconName = 'popup'
     this.group = ACTION_INDEXES.Popup
     this.widget = widget
     this.enableTitle = enableTitle

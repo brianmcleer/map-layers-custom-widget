@@ -4,7 +4,11 @@
   Stored under localStorage key exb-maplayers-favorites::<widgetId> as an array of layer
   ids. A tiny subscription lets the header's "Show favorites only" filter and the list
   titles react to a star toggled from the layer menu.
+
+  Each change also records its time beside the list (lib/user-data.ts), which is what
+  lets features/roaming.ts tell a newer copy from an older one for signed-in users.
 */
+import { touchLocal } from './user-data'
 
 const listeners = new Set<(widgetId: string) => void>()
 const cache: Map<string, Set<string>> = new Map()
@@ -36,10 +40,20 @@ export function toggleFavorite (widgetId: string, layerId: any): boolean {
   const now = !set.has(id)
   if (now) set.add(id); else set.delete(id)
   try {
-    if (typeof window !== 'undefined' && window.localStorage) window.localStorage.setItem(key(widgetId), JSON.stringify(Array.from(set)))
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(key(widgetId), JSON.stringify(Array.from(set)))
+      touchLocal(window.localStorage, 'favorites', widgetId, Date.now())
+    }
   } catch (e) { /* private browsing: favorites last for this page only */ }
   listeners.forEach((fn) => { try { fn(widgetId) } catch (e) { /* noop */ } })
   return now
+}
+
+/** Drops the copy held in memory and re-reads storage, after roaming replaced the stored list. */
+export function reloadFavorites (widgetId: string): void {
+  cache.delete(widgetId)
+  getFavorites(widgetId)
+  listeners.forEach((fn) => { try { fn(widgetId) } catch (e) { /* noop */ } })
 }
 
 export function subscribeFavorites (fn: (widgetId: string) => void): () => void {

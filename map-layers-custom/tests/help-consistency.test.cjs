@@ -24,8 +24,11 @@ const sha = (text) => crypto.createHash('sha256').update(text.replace(/\r\n/g, '
 
 const COPIED = {
   'src/runtime/theme.ts': '770c10b409ecc967eafe9e0744a1f4a759f05b834b8494aa4d9452bd43dc2ade',
-  'src/runtime/components/HelpPopup.tsx': 'bf25e9d01b185c5f2b582a1a1cc3d028ffb1446955f4f9885871ad7661bede06',
-  'src/runtime/components/FirstRunHint.tsx': 'c32f89f08661eb6f70f1b5be6ec32d0fb8ad341ec00c7d1c2bb147e899a20d0b',
+  // HelpPopup and FirstRunHint re-pinned 2026-11-30: both copies have carried the exb-i18n wire lines
+  // (translation hook import and call) since 2026-10-09. The earlier pins, bf25e9d0... and c32f89f0...,
+  // were the masters before wiring.
+  'src/runtime/components/HelpPopup.tsx': '8de3c40d7cee54562badebef791ede9049888ee7883da1fb3e543dd0033e9127',
+  'src/runtime/components/FirstRunHint.tsx': '69fb92995cbfc2a86857b0928bc7832baf927eaf0a80d90925674cefff92341f',
   'src/exb-editor-shims.d.ts': '6d3757498b3467e902a6ea9b435cc2ce4a75d68ed99b84aaee9ad9e295344fd0'
 }
 

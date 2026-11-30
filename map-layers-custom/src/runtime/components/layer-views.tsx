@@ -4,6 +4,12 @@ import { MapViewManager } from 'jimu-arcgis'
 import { Button, Dropdown, DropdownButton, DropdownMenu, DropdownItem, TextInput, Tooltip } from 'jimu-ui'
 import { TrashOutlined } from 'jimu-icons/outlined/editor/trash'
 import message from '../translations/default'
+import { captureVisibility, pushUndo, recordUndo } from '../lib/visibility-history'
+import { touchLocal } from '../lib/user-data'
+
+// Fired when the saved views change: from 'local' when the user saved or deleted one here,
+// from 'remote' when features/roaming.ts replaced the stored list (same name there).
+const VIEWS_EVENT = 'exb-maplayers-views-changed'
 
 interface SavedViewEntry {
   // Stable path through the layer-list item tree (ids joined by '/').
@@ -146,8 +152,24 @@ export default function LayerViews (props: LayerViewsProps) {
     setViews(next)
     try {
       window?.localStorage?.setItem(storageKey, JSON.stringify(next))
+      touchLocal(window?.localStorage, 'views', widgetId, Date.now())
+      window.dispatchEvent(new CustomEvent(VIEWS_EVENT, { detail: { widgetId, from: 'local' } }))
     } catch (e) { /* storage may be unavailable; views still work this session */ }
-  }, [storageKey])
+  }, [storageKey, widgetId])
+
+  // Roaming replaced the stored list (a newer copy from another computer): show it.
+  useEffect(() => {
+    const onRemote = (event: any) => {
+      if (event?.detail?.widgetId !== widgetId || event.detail.from !== 'remote') return
+      try {
+        const raw = window?.localStorage?.getItem(storageKey)
+        const loaded = raw ? JSON.parse(raw) : []
+        setViews(Array.isArray(loaded) ? loaded : [])
+      } catch (e) { /* keep what is shown */ }
+    }
+    window.addEventListener(VIEWS_EVENT, onRemote)
+    return () => { window.removeEventListener(VIEWS_EVENT, onRemote) }
+  }, [storageKey, widgetId])
 
   // Load persisted views for this widget on mount (and when the key changes),
   // migrating any views saved under the old per-view key from earlier builds.
@@ -331,18 +353,21 @@ export default function LayerViews (props: LayerViewsProps) {
       if (layer.listMode === 'hide' || layer.declaredClass === 'esri.layers.GroupLayer') return
       state[layer.id] = wanted.has(String(layer.id))
     })
-    applyLegacy(state)
+    recordUndo(widgetId, allLayers, preset.name, () => { applyLegacy(state) })
     onApplyPreset && onApplyPreset(preset.name)
-  }, [resolveView, applyLegacy, onApplyPreset])
+  }, [resolveView, applyLegacy, onApplyPreset, widgetId])
 
   const applyView = useCallback((view: SavedView) => {
     if (!view || !view.state) return
+    const allLayers: any = resolveView()?.map?.allLayers
     if (Array.isArray(view.state)) {
+      // This apply repeats itself while the list redraws, so the Undo point is taken first.
+      if (allLayers) { try { pushUndo(widgetId, captureVisibility(allLayers, view.name)) } catch (e) { /* undo is best-effort */ } }
       applyEntries(view.state)
     } else {
-      applyLegacy(view.state as { [layerId: string]: boolean })
+      recordUndo(widgetId, allLayers, view.name, () => { applyLegacy(view.state as { [layerId: string]: boolean }) })
     }
-  }, [applyEntries, applyLegacy])
+  }, [applyEntries, applyLegacy, resolveView, widgetId])
 
   const beginSave = () => {
     setNewName(`${translate('viewDefaultName')} ${views.length + 1}`)

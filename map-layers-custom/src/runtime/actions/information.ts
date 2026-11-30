@@ -9,6 +9,8 @@ export default class Information extends Action {
     this.id = 'information'
     this.title = title
     this.className = 'esri-icon-description'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'information'
     this.group = ACTION_INDEXES.Information
     this.widget = widget
   }

@@ -4,6 +4,8 @@ export default class Action {
   id: string = 'id'
   title: string = 'title'
   className: string = 'esri-icon'
+  // Calcite icon name. The list components need it: class-based esri-icon fonts do not render inside their shadow root.
+  iconName?: string = null
   group: number = 0
   widget: Widget = null
   icon?: any = null

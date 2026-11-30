@@ -86,6 +86,9 @@ export default function MapLayersActionList (props: ActionListProps) {
   }
 
   React.useEffect(() => {
+    // The menu can close before the data source arrives; do not set state after that.
+    let isCurrent = true
+
     async function getDataActionList () {
       // The map data source might come from a data-source object or from a map widget data-source id
       let dataSets = []
@@ -102,7 +105,7 @@ export default function MapLayersActionList (props: ActionListProps) {
       } catch (e) {
         console.error('DataSource create error:', e)
       } finally {
-        if (listRef.current) {
+        if (isCurrent && listRef.current) {
           // If the DataActionList is reused, the actionElement will flicker for the first time
           const dataActionList = (
             <div key={Math.random()} className="data-action-list-wrapper" css={dataActionListStyle}>
@@ -115,6 +118,10 @@ export default function MapLayersActionList (props: ActionListProps) {
     }
 
     enableDataAction && getDataActionList()
+
+    return () => {
+      isCurrent = false
+    }
   }, [enableDataAction, listItem.layer, onActionListItemClick, shouldHideEmptyList, widgetId, jimuMapView, mapDataSource, optionBtnRef])
 
   return (

@@ -67,6 +67,9 @@ operational features. All additions are behind config switches and default to
 | `cleanNameTitleCase` | boolean | off | Title Case list titles (1.44.0) |
 | `enableFavorites` | boolean | off | Star layers, favorites-only filter (1.44.0) |
 | `toolZoomToScale` | boolean | on | "Zoom until visible" extra tool (1.44.0) |
+| `enableUndo` | boolean | off | Undo button after turn all on/off, reset, a preset or saved view, Solo; ten steps (1.52.0) |
+| `roamUserData` | boolean | off | Signed-in users' favorites and saved views are copied to the user data store (hosted table tagged `exb-user-data-store`) and follow them to other computers (1.54.0) |
+| `enableInViewFilter` | boolean | off | "Show layers in view only" in batch options, feature count after each name (1.52.0) |
 
 ## Files touched
 `src/config.ts`, `src/runtime/actions/constants.ts`, `src/runtime/actions/solo.ts` (new),

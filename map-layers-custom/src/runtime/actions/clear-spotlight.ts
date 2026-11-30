@@ -11,6 +11,8 @@ export default class ClearSpotlight extends Action {
     this.id = 'clear-spotlight'
     this.title = title
     this.className = 'esri-icon-close-circled'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'x-circle'
     this.group = ACTION_INDEXES.ClearSpotlight
     this.widget = widget
   }

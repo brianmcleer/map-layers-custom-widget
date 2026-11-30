@@ -24,6 +24,9 @@ A customized version of Esri's Map Layers widget for ArcGIS Experience Builder. 
 - Saved views, with export and import to JSON, plus builder-authored preset views that every user sees.
 - Enhanced search and filtering, including a match count that includes service sub-layers, a visible-only filter, and optional matching on layer descriptions and tags.
 - Batch tools: turn all on or off, reset visibility, zoom to visible, export the map image, and expand or collapse all.
+- Undo for changes that switch many layers at once (turn all on or off, reset, a preset or saved view, Solo), ten steps back.
+- Favorites and saved views can follow signed-in users to other computers (optional, needs a hosted table on your portal; see CHANGELOG 1.54.0).
+- Show layers in view only: lists the layers that have features in the current map extent, with the count after each name.
 - Per-layer tools: flash, copy URL, refresh, layer details, move to top or bottom, and move out of group, each individually toggleable.
 - In-widget help guide: a Help button in the header opens a short, searchable, plain-language guide that only describes the features the builder has turned on, plus a dismissable first-run hint. Same look and wording as the other GIS Division widgets.
 

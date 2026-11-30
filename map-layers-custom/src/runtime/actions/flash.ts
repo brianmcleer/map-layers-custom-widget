@@ -10,6 +10,8 @@ export default class Flash extends Action {
     this.id = 'flash-layer'
     this.title = title
     this.className = 'esri-icon-locate'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'flash'
     this.group = ACTION_INDEXES.Flash
     this.widget = widget
   }

@@ -9,6 +9,8 @@ export default class OptionAction extends Action {
     this.title = title
     // This should be an ellipse, in calcite name
     this.className = 'esri-icon-handle-horizontal'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'ellipsis'
     this.group = ACTION_INDEXES.Option
     this.widget = widget
   }

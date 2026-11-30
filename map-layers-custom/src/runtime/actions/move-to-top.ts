@@ -10,6 +10,8 @@ export default class MoveToTop extends Action {
     this.id = 'move-to-top'
     this.title = title
     this.className = 'esri-icon-up-arrow'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'chevrons-up'
     this.group = ACTION_INDEXES.MoveTop
     this.widget = widget
   }

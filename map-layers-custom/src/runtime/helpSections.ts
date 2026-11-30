@@ -51,6 +51,10 @@ export interface HelpFeatures {
   layerHealth: boolean
   /* star layers and filter to them */
   favorites: boolean
+  undo: boolean
+  inView: boolean
+  /** Signed-in users' favorites and saved views are copied to the user data store. */
+  roaming: boolean
   /* Add layer has the Imagery nearby tab */
   imagery: boolean
   /* Zoom until visible tool */
@@ -116,6 +120,8 @@ export interface HelpLabels {
   favoriteAdd: string
   favoriteRemove: string
   showFavoritesOnly: string
+  undoChange: string
+  showInViewOnly: string
   imageryTab: string
   zoomToScale: string
   categoriesPanelTitle: string
@@ -183,7 +189,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     t('helpBatchExpand', { expandAllLayers: L.expandAllLayers, collapseAllLayers: L.collapseAllLayers })
   ])
 
-  const anyHeader = f.batch || f.savedViews || f.presetViews || f.addLayer || f.masterOpacity || f.basemapSwitcher || f.legendPanel || f.collapsible
+  const anyHeader = f.batch || f.savedViews || f.presetViews || f.addLayer || f.masterOpacity || f.basemapSwitcher || f.legendPanel || f.collapsible || f.undo
 
   const sections: HelpSection[] = [
     {
@@ -231,7 +237,8 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
         t('helpFindClear'),
         t('helpFindButton'),
         ...(f.batch && f.mapMode ? [t('helpFindVisibleOnly', { batchOptions: L.batchOptions, showVisibleOnly: L.showVisibleOnly, showAllLayers: L.showAllLayers })] : []),
-        ...(f.batch && f.mapMode && f.favorites ? [t('helpFindFavorites', { batchOptions: L.batchOptions, showFavoritesOnly: L.showFavoritesOnly, showAllLayers: L.showAllLayers })] : [])
+        ...(f.batch && f.mapMode && f.favorites ? [t('helpFindFavorites', { batchOptions: L.batchOptions, showFavoritesOnly: L.showFavoritesOnly, showAllLayers: L.showAllLayers })] : []),
+        ...(f.batch && f.mapMode && f.inView ? [t('helpFindInView', { batchOptions: L.batchOptions, showInViewOnly: L.showInViewOnly, showAllLayers: L.showAllLayers })] : [])
       ]
     })
   }
@@ -259,6 +266,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
         ...(f.masterOpacity ? [t('helpBarOpacity', { masterOpacity: L.masterOpacity })] : []),
         ...(f.basemapSwitcher ? [t('helpBarBasemap', { basemap: L.basemap })] : []),
         ...(f.legendPanel ? [t('helpBarLegend', { legend: L.legend })] : []),
+        ...(f.undo ? [t('helpBarUndo', { undoChange: L.undoChange })] : []),
         ...when(f.collapsible, 'helpBarCollapse')
       ]
     })
@@ -299,13 +307,14 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     })
   }
 
-  if (f.savedViews || f.addLayer || (f.shareLink && f.batch && f.mapMode)) {
+  if (f.savedViews || f.addLayer || (f.shareLink && f.batch && f.mapMode) || (f.roaming && f.favorites)) {
     sections.push({
       key: 'keep',
       icon: 'folder',
       title: t('helpKeepTitle'),
       body: [
-        ...when(f.savedViews, 'helpKeepViews', 'helpKeepViewsClear'),
+        ...when(f.roaming && (f.savedViews || f.favorites), 'helpKeepRoam'),
+        ...when(f.savedViews, f.roaming ? 'helpKeepViewsSignedOut' : 'helpKeepViews', 'helpKeepViewsClear'),
         ...when(f.addLayer, 'helpKeepAdded'),
         ...when(f.shareLink && f.batch && f.mapMode, 'helpKeepLink'),
         t('helpKeepTicks')
@@ -322,6 +331,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       ...when(!f.autoShowParents, 'helpTroubleGroupOff'),
       ...when(f.pickOne, 'helpTroublePickOne'),
       ...(f.categories ? [t('helpTroubleCategories', { categoriesPanelTitle: L.categoriesPanelTitle, categoriesAll: L.categoriesAll })] : []),
+      ...(f.batch && f.mapMode && f.inView ? [t('helpTroubleInView', { batchOptions: L.batchOptions, showInViewOnly: L.showInViewOnly, showAllLayers: L.showAllLayers })] : []),
       ...when(f.search, 'helpTroubleNoMatches'),
       ...(f.addLayer ? [t('helpTroubleAdd', { addLayerError: L.addLayerError })] : []),
       ...when(f.spotlight, 'helpTroubleFocus'),

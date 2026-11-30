@@ -4,7 +4,7 @@
   The web map's own titles are never changed; only the list item's title is. Cleaning
   (underscores to spaces, an optional prefix pattern removed, optional title case) comes from
   the old 3.x LayerList dijit's removeUnderscores option, widened. Marks are appended in a
-  fixed order: favorite star first, then "(service not answering)". Pure, no Experience
+  fixed order: favorite star first, then the in-view feature count, then "(service not answering)". Pure, no Experience
   Builder imports, so tests/display-title.test.cjs runs it in plain Node.
 */
 
@@ -45,12 +45,15 @@ export function cleanTitle (title: string, opts: CleanOptions): string {
 
 export interface TitleMarks {
   favorite?: boolean
+  /** Features in the current map extent, shown while "Show layers in view only" is on. */
+  count?: number
   unavailable?: string
 }
 
 export function decorateTitle (base: string, marks: TitleMarks): string {
   let t = base
   if (marks.favorite) t = `★ ${t}`
+  if (typeof marks.count === 'number') t = `${t} (${marks.count})`
   if (marks.unavailable) t = `${t} (${marks.unavailable})`
   return t
 }

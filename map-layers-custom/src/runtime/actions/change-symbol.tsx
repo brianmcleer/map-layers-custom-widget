@@ -12,6 +12,7 @@ export default class ChangeSymbol extends Action {
     this.id = 'change-symbol'
     this.title = title
     this.className = 'esri-icon-edit'
+    this.iconName = 'pencil'
     this.group = ACTION_INDEXES.ChangeSymbol
     this.widget = widget
     this.icon = <ChangeSymbolOutlined />

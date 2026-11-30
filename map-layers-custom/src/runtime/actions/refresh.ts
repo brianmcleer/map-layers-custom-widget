@@ -9,6 +9,8 @@ export default class Refresh extends Action {
     this.id = 'refresh-layer'
     this.title = title
     this.className = 'esri-icon-refresh'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'refresh'
     this.group = ACTION_INDEXES.Refresh
     this.widget = widget
   }

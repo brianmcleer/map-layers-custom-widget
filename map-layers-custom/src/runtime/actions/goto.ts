@@ -10,6 +10,8 @@ export default class Goto extends Action {
     this.id = 'goto'
     this.title = title
     this.className = 'esri-icon-zoom-out-fixed'
+    // Calcite icon: the list component draws in a shadow root, where the esri-icon font classes do nothing.
+    this.iconName = 'zoom-out-fixed'
     this.group = ACTION_INDEXES.Goto
     this.widget = widget
   }
