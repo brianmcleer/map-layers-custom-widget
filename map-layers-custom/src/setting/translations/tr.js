@@ -64,12 +64,12 @@ System.register([], function (e) {
         enableImageryIndex: "Imagery yakındaki sekme (OpenStreetMap Editor Katman Index)",
         imageryIndexUrl: "Index URL (Osmlab.github.io copy)",
         enableFavorites: "Kullanıcıların favori katmanları ve filtrelerini onlara gösterelim",
-        roamUserData: "Favorites and saved views follow signed-in users to other computers",
-        roamUserDataDesc: "Needs the user data store on this portal (the hosted table made by user_data_store_setup.py). Without it, and for users who are not signed in, favorites and saved views stay in the browser as before.",
-        enableUndo: "Show an Undo button after changes that switch many layers at once",
-        enableInViewFilter: "Add \"Show layers in view only\" to batch options",
-        inViewFilterDesc: "While a user has it on, the app sends one count request per layer (up to 200, four at a time) each time the map stops moving.",
-        inViewNeedsBatch: "Show layers in view only appears in the batch options menu, so turn on \"Enable layer batch options\" in Options as well.",
+        roamUserData: "Favoriler ve kaydedilen görüşler imzalanmış kullanıcıları diğer bilgisayarlara takip ediyor",
+        roamUserDataDesc: "Bu portalda kullanıcı veri mağazasına ihtiyaç var (kullanılan masa kullanıcı data store setup.py). Bu olmadan ve imzalanmamış kullanıcılar için, favoriler ve daha önce tarayıcıda kalan görüşleri kurtardı.",
+        enableUndo: "Bir Undo düğmesine bir kez daha birçok tabakayı değiştiren değişikliklerden sonra gösterin",
+        enableInViewFilter: "Sadece \"Show katmanları\" toplu seçeneklere ekleyin",
+        inViewFilterDesc: "Bir kullanıcının üzerinde olmasına rağmen, uygulama katman başına bir sayı isteği gönderir (bir seferde 200, dört) her seferinde harita hareket eder.",
+        inViewNeedsBatch: "Sayfadaki katmanlar sadece toplu seçenekler menüsünde görünür, bu yüzden Seçenekler'de \"Enable katman toplu seçenekleri\" de döndürür.",
         cleanLayerNames: "Listede temiz tabaka isimleri (kahkahalara işaret ediyor)",
         cleanNamePrefix: "Striptize ek (regular ekspres, case-in sensitive)",
         cleanNamePrefixHint: "Örneğin: GJ |CityOf |sde\\.",
@@ -124,7 +124,7 @@ System.register([], function (e) {
         importEmpty: "Bu dosyada tanınmayan ayarlar bulunamadı.",
         exportError: "Ayarları ihraç edemez.",
         help: "Yardım",
-        showHelpGuide: "Show help guide",
+        showHelpGuide: "Yardım kılavuzunu göster",
         showTheQuestionMarkButtonThat: "Widget'ı açan soru işaret düğmesine göster"
       })
     }

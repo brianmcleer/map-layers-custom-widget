@@ -64,12 +64,12 @@ System.register([], function (e) {
         enableImageryIndex: "Tab Bilder in der Nähe (OpenStreetMap Editor Layer Index)",
         imageryIndexUrl: "Index URL (Leave blank für die osmlab.github.io Kopie)",
         enableFavorites: "Lassen Sie Benutzer die Lieblingsschichten anstarren und nach ihnen filtern",
-        roamUserData: "Favorites and saved views follow signed-in users to other computers",
-        roamUserDataDesc: "Needs the user data store on this portal (the hosted table made by user_data_store_setup.py). Without it, and for users who are not signed in, favorites and saved views stay in the browser as before.",
-        enableUndo: "Show an Undo button after changes that switch many layers at once",
-        enableInViewFilter: "Add \"Show layers in view only\" to batch options",
-        inViewFilterDesc: "While a user has it on, the app sends one count request per layer (up to 200, four at a time) each time the map stops moving.",
-        inViewNeedsBatch: "Show layers in view only appears in the batch options menu, so turn on \"Enable layer batch options\" in Options as well.",
+        roamUserData: "Favoriten und gespeicherte Ansichten folgen angemeldeten Benutzern auf andere Computer",
+        roamUserDataDesc: "Benötigt den Benutzerdatenspeicher auf diesem Portal (die gehostete Tabelle von user data store setup.py). Ohne sie und für Benutzer, die nicht angemeldet sind, bleiben Favoriten und gespeicherte Ansichten wie zuvor im Browser.",
+        enableUndo: "Zeigen Sie eine Undo-Taste nach Änderungen, die viele Schichten auf einmal wechseln",
+        enableInViewFilter: "Hinzufügen von \"Layer nur in Ansicht anzeigen\" zu Batch-Optionen",
+        inViewFilterDesc: "Während ein Benutzer es eingeschaltet hat, sendet die App eine Zählanforderung pro Schicht (bis zu 200, vier gleichzeitig), wenn sich die Karte nicht mehr bewegt.",
+        inViewNeedsBatch: "Layer in der Ansicht anzeigen erscheint nur im Batch-Optionen-Menü, also schalten Sie \"Layer-Batch-Optionen aktivieren\" auch in Optionen ein.",
         cleanLayerNames: "Bereinigen Sie Layernamen in der Liste (unterstreicht Leerzeichen)",
         cleanNamePrefix: "Präfix auf Streifen (regelmäßige Expression, case-unsensitive)",
         cleanNamePrefixHint: "Zum Beispiel: GJ |CityOf |sde\\.",
@@ -124,7 +124,7 @@ System.register([], function (e) {
         importEmpty: "In dieser Datei wurden keine erkannten Einstellungen gefunden.",
         exportError: "Ich konnte die Einstellungen nicht exportieren.",
         help: "Hilfe",
-        showHelpGuide: "Show Help Guide",
+        showHelpGuide: "Hilfeanweisungen anzeigen",
         showTheQuestionMarkButtonThat: "Zeigen Sie die Fragezeichentaste an, die das Widget-Hilfehandbuch öffnet"
       })
     }
