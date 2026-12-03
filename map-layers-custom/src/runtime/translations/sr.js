@@ -52,7 +52,7 @@ System.register([], function (e) {
         detailSource: "Izvor",
         detailOpenService: "Otvorena usluga",
         detailCounting: "Raèunajuæi...",
-        detailNoLimit: "Nijedan",
+        detailNoLimit: "ništa",
         spotlight: "Fokusiraj sloj",
         clearSpotlight: "Очисти фокусQShortcut",
         moveToTop: "Pomeri gore",

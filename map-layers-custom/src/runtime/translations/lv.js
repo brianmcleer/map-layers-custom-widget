@@ -52,7 +52,7 @@ System.register([], function (e) {
         detailSource: "Avots",
         detailOpenService: "Atvērts pakalpojums",
         detailCounting: "Skaita...",
-        detailNoLimit: "Neviens",
+        detailNoLimit: "nav",
         spotlight: "Slāņa fokuss",
         clearSpotlight: "Notīrīt fokusu",
         moveToTop: "Pārvietot uz augšu",

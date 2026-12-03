@@ -52,7 +52,7 @@ System.register([], function (e) {
         detailSource: "Quelle",
         detailOpenService: "Offener Dienst",
         detailCounting: "Zählen...",
-        detailNoLimit: "Keine",
+        detailNoLimit: "Kein",
         spotlight: "Schichtfokus",
         clearSpotlight: "Klarer Fokus",
         moveToTop: "An den Anfang verschieben",

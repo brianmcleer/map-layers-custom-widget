@@ -66,7 +66,7 @@ System.register([], function (e) {
         enableFavorites: "사용자 별 좋아하는 레이어와 필터를",
         roamUserData: "즐겨찾기 및 저장된 조회는 서명된 사용자를 다른 컴퓨터에 따릅니다",
         roamUserDataDesc: "이 포털에 사용자 데이터 저장소가 필요합니다 (User data store setup.py에 의해 만들어진 호스팅 테이블). 또한, 로그인하지 않은 사용자를 위해, 즐겨찾기 및 저장된 조회는 브라우저에서 이전.",
-        enableUndo: "한 번에 많은 레이어를 전환 한 후 Undo 버튼을 표시합니다.",
+        enableUndo: "한 번에 많은 레이어를 전환 한 후 Undo 버튼을 표시합니다",
         enableInViewFilter: "일괄 옵션에 \"Show layer in view only\" 추가",
         inViewFilterDesc: "사용자가 그것을 가지고 있지만, 응용 프로그램은 레이어 당 하나의 카운트 요청을 보냅니다 (최대 200, 한 번에 4) 매번 지도가 이동 중지합니다.",
         inViewNeedsBatch: "일괄 옵션 메뉴에 표시 층을 표시하므로 옵션에서 \"Enable layer batch options\"를 켜십시오.",

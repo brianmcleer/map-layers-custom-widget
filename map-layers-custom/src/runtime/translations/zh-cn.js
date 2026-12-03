@@ -174,7 +174,7 @@ System.register([], function (e) {
         helpFindClear: "清除框尾有 x , 以便再次看到完整列表 。",
         helpFindButton: "顶边栏右侧的漏斗按钮隐藏或显示盒. 隐藏它也清除搜索。",
         helpFindFavorites: "在那个 {batchOptions} 菜单,选择 {showFavoritesOnly} 仅列出您的星层及其组。 选择 {showAllLayers} 回到过去。",
-        helpFindInView: "在那个 {batchOptions} 菜单,选择 {showInViewOnly} 以只列出地图中显示的图层。 每个名字后面的号码是那个区域的计数. 列表在移动地图时更新. 选择 {showAllLayers} 回到过去",
+        helpFindInView: "在那个 {batchOptions} 菜单,选择 {showInViewOnly} 以只列出地图中显示的图层。 每个名字后面的号码是那个区域的计数. 列表在移动地图时更新. 选择 {showAllLayers} 回到过去.",
         helpFindVisibleOnly: "在那个 {batchOptions} 菜单,选择 {showVisibleOnly} 仅列出所显示的层。 选择 {showAllLayers} 回到过去。",
         helpMenuTitle: "层菜单, 按下按钮",
         helpMenuIntro: "单击层旁的三个点打开菜单。 只列出适用于该层的选项。",
