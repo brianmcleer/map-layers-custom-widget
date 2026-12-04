@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "ที่อยู่ URL ของหน่วยความจําแปลภาษา (โฟลเดอร์ย่อยพร้อม < local >. json)",
         layerNameMtUrl: "LibreTranslate Server สําหรับชื่อที่ยังไม่ถูกแปล (ตัวเลือก)",
         layerNameMtKey: "ปุ่มพิมพ์ LibreTranslate API (ตัวเลือกอื่น)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "เก็บชื่อเหล่านี้เป็น (หนึ่งต่อหนึ่งบรรทัด)",
         layerNameOverrides: "การแปลของคุณ (Json: name ->) (ท้องถิ่น: Text}",
         layerNameOverridesBad: "ยังไม่พบ Json รุ่นสุดท้ายที่ถูกต้อง.",

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL de memòria de traducció (carpetes amb <locale>. json)",
         layerNameMtUrl: "Servidor Libretrate per noms sense traduir (opcional)",
         layerNameMtKey: "Clau API Libretrate (opcional)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Mantén aquests noms com són (un per línia)",
         layerNameOverrides: "Les vostres traduccions (JaSON: nom -> { locale: text})",
         layerNameOverridesBad: "Encara no és vàlid, l' última versió vàlida es manté.",

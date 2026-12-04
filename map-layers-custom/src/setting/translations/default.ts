@@ -76,6 +76,7 @@ export default {
   layerNameMemoryUrl: 'Translation memory URL (folder with <locale>.json)',
   layerNameMtUrl: 'LibreTranslate server for untranslated names (optional)',
   layerNameMtKey: 'LibreTranslate API key (optional)',
+  layerNameMtKeyNote: 'Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.',
   layerNameKeep: 'Keep these names as they are (one per line)',
   layerNameOverrides: 'Your translations (JSON: name -> { locale: text })',
   layerNameOverridesBad: 'Not valid JSON yet; the last valid version is kept.',

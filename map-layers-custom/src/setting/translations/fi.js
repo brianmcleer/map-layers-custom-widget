@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Käännösmuistin URL (kansio < locale>.json)",
         layerNameMtUrl: "LibreKäännä palvelin kääntämättömille nimille (valinnainen)",
         layerNameMtKey: "LibreKäännä API-avain (valinnainen)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Pidä nämä nimet sellaisina kuin ne ovat (yksi per rivi)",
         layerNameOverrides: "Sinun käännökset (JSON: nimi - > { locale: text})",
         layerNameOverridesBad: "Ei vielä kelvollinen JSON; viimeinen kelvollinen versio säilytetään.",

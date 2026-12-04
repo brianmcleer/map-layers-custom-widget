@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL bộ nhớ dịch (thư mục với <locale>.json)",
         layerNameMtUrl: "Trình phục vụ & dịch vụ",
         layerNameMtKey: "Phím nền",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Giữ những tên này như (một trên mỗi dòng)",
         layerNameOverrides: "Bản dịch của bạn (JSON: tên -> [ locale: text]",
         layerNameOverridesBad: "Chưa hợp lệ JSON; phiên bản hợp lệ cuối cùng được giữ lại.",

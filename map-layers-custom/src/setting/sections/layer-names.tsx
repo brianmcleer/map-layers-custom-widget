@@ -62,6 +62,7 @@ export function getLayerNameLanguageContent (w: any) {
         <SettingRow flow='wrap' label={w.getFormattedMessage('layerNameMtKey')} className='ml-3'>
           <TextInput className='w-100' size='sm' type='password' value={cfg.layerNameMtKey || ''}
             onChange={(evt) => { w.setConfigValue('layerNameMtKey', evt.target.value) }} />
+          <Label className='enhanced-options-desc mt-1'>{w.getTranslatedString('layerNameMtKeyNote')}</Label>
         </SettingRow>
       }
       <SettingRow flow='wrap' label={w.getFormattedMessage('layerNameKeep')} className='ml-3'>

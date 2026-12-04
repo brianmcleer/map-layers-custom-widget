@@ -8,6 +8,9 @@ import type { Config } from '../../config'
 import { Immutable, React } from 'jimu-core'
 
 // ----- Import / export of the Options + Enhanced options as XML -----------
+// Keys that never go into an exported file: an exported file gets passed around.
+export const NOT_EXPORTED = new Set<string>(['layerNameMtKey'])
+
 export function buildSettingsXml (w: any): string {
   const cfg: any = w.props.config ? w.props.config.asMutable({ deep: true }) : {}
   const esc = (s: any) => String(s)
@@ -17,6 +20,7 @@ export function buildSettingsXml (w: any): string {
   lines.push('<?xml version="1.0" encoding="UTF-8"?>')
   lines.push('<mapLayersCustomSettings schemaVersion="1">')
   w.constructor.PORTABLE_KEYS.forEach((k) => {
+    if (NOT_EXPORTED.has(k as string)) return
     const v = cfg[k as string]
     if (v === undefined || v === null) return
     const type = typeof v

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Vertimo atminties URL (aplankas su < locale > .json)",
         layerNameMtUrl: "Name",
         layerNameMtKey: "Lybreplayer API raktas (neprivaloma)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Palikti šiuos pavadinimus (po vieną kiekvienai eilutei)",
         layerNameOverrides: "Jūsų vertimas (JSON: name - > {locale: text})",
         layerNameOverridesBad: "Dar negalioja JSON; lieka paskutinė galiojanti versija.",

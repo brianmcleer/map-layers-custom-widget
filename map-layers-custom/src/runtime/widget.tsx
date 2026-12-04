@@ -11,6 +11,7 @@ import { WidgetPlaceholder, Popper, defaultMessages as jimuDefaultMessages, Load
 // Registers the Maps SDK map components (<arcgis-layer-list>, <arcgis-table-list>)
 // through Experience Builder's shared bundle. Nothing is bundled here.
 import 'arcgis-map-components'
+import * as reactiveUtils from 'esri/core/reactiveUtils'
 // Read as a namespace so loadArcGISMapComponents (Experience Builder 1.21+) can be used when present.
 import * as jimuCoreExports from 'jimu-core'
 import type { IMConfig } from '../config'
@@ -146,6 +147,8 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
     private _nameKey = ''
     private _nameMemory: Map<string, string> | null = null
     private _nameSeq = 0
+    // Knowledge Graph nested table list "trigger-action" listener, removed in destroyLayerList.
+    private knowledgeGraphTableActionHandle: any = null
     // Set in componentWillUnmount. Async list builds check it after every await so a widget that
     // closed mid-load (panel closed, page switched) never touches a detached container.
     private _unmounted = false
@@ -438,11 +441,12 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
                         return
                     }
                     this.suppressNextOptionClickAfterDismiss = false
-                    // The popper here is kept mounted, this results in re-render the popper's content
-                    // instead of creating a new popper component, which causes overlap problem.
-                    // A new version re-creates the popper so it re-calculates the position.
+                    // A new version re-creates the popper so it re-calculates the position. The
+                    // previous content is cleared first so it does not flash while the deferred
+                    // action handler prepares the new menu (same as Esri's 1.22 widget).
                     this.setState({
                         isActionListPopperOpen: true,
+                        actionListDOM: null,
                         nativeActionPopper: null,
                         actionListPopperVersion: this.state.actionListPopperVersion + 1
                     })
@@ -662,6 +666,8 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
     }
 
     destroyLayerList() {
+        this.knowledgeGraphTableActionHandle?.remove()
+        this.knowledgeGraphTableActionHandle = null
         this.teardownLayerListShadowMapping()
         const layerList = this.layerListRef.current
         if (layerList) {
@@ -720,6 +726,11 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
         layerList.className = 'jimu-widget'
         layerList.view = view
         layerList.listItemCreatedFunction = this.defineLayerListActionsGenerator(false)
+        // Knowledge Graph layers list their tables in a nested table list; give those rows the
+        // table actions (same as Esri's 1.22 widget).
+        layerList.knowledgeGraphOptions = {
+            listItemCreatedFunction: this.defineLayerListActionsGenerator(true)
+        }
         if (this.props.config.useMapWidget) {
             layerList.dragEnabled = this.props.config?.reorderLayers ?? false
             layerList.visibilityAppearance = this.props.config?.useTickBoxes ? 'checkbox' : 'default'
@@ -733,6 +744,14 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
         }
         this.setupLayerListShadowMapping(layerList)
         this.layerListRef.current = layerList
+        // Knowledge Graph table actions are emitted by the nested table list, not the layer list.
+        try {
+            this.knowledgeGraphTableActionHandle = reactiveUtils.on(
+                () => layerList.tableList,
+                'trigger-action',
+                (event: any) => { this.onLayerListActionsTriggered(event, true) }
+            )
+        } catch (e) { /* no nested table list on this SDK */ }
 
         if (this.props.config.expandAllLayers && layerList.operationalItems) {
             this.toggleExpand(layerList.operationalItems, true)
@@ -1069,6 +1088,10 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
 
     async renderTableList() {
         try {
+            // Nothing to list yet: no view from the map widget, or no data source.
+            if (this.props.config.useMapWidget ? !this.jimuMapView?.view : !this.dataSource) {
+                return
+            }
             const view = await this.createView() as any | any
             if (this._unmounted) return
             if (this.props.config?.showTables) {
@@ -1110,25 +1133,34 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
         // Remove the previous listener so the callback will not be invoked multiple times
         if (this.jmvFromMap) {
             this.jmvFromMap.removeJimuLayerViewCreatedListener(this._addJlvCreatedListener)
+            this.jmvFromMap = null
         }
-        if ((jimuMapView && jimuMapView.view) || !useMapWidget) {
-            this.jmvFromMap = jimuMapView
-
-            jimuMapView.addJimuLayerViewCreatedListener(this._addJlvCreatedListener)
-
-            this.viewFromMapWidget = jimuMapView && jimuMapView.view
-            this.setupLayerTelemetry(this.viewFromMapWidget)
-            this.setState({
-                nativeActionPopper: null
-            }, function afterPopperClose() {
-                this.setState({
-                    mapWidgetId: useMapWidget,
-                    jimuMapViewId: jimuMapView.id,
-                })
-            })
-        } else {
+        // No map widget, or a map widget without a view: clear both lists. Before 1.54.1 the
+        // no-map-widget case fell into the first branch and could call a method on a null view.
+        // Matches Esri's 1.22 widget.
+        if (!useMapWidget || !(jimuMapView && jimuMapView.view)) {
+            this.viewFromMapWidget = null
             this.destroyLayerList()
+            this.destroyTableList()
+            this.setState({
+                nativeActionPopper: null,
+                mapWidgetId: null,
+                jimuMapViewId: null
+            })
+            return
         }
+        this.jmvFromMap = jimuMapView
+        jimuMapView.addJimuLayerViewCreatedListener(this._addJlvCreatedListener)
+        this.viewFromMapWidget = jimuMapView.view
+        this.setupLayerTelemetry(this.viewFromMapWidget)
+        this.setState({
+            nativeActionPopper: null
+        }, function afterPopperClose() {
+            this.setState({
+                mapWidgetId: useMapWidget,
+                jimuMapViewId: jimuMapView.id,
+            })
+        })
     }
 
     onDataSourceCreated = (dataSource: MapDataSource): void => {
@@ -1381,6 +1413,7 @@ export class Widget extends React.PureComponent<WidgetProps & ExtraProps, Widget
         let content = null
         if (this.props.config.useMapWidget ? !useMapWidget : !useDataSource) {
             this.destroyLayerList()
+            this.destroyTableList()
             content = (
                 <div className="widget-layerlist">
                     <WidgetPlaceholder

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Översättningsminne URL (mapp med <locale>.json)",
         layerNameMtUrl: "LibreTranslate-server för översatta namn (tillval)",
         layerNameMtKey: "LibreTranslate API nyckel (tillval)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Håll dessa namn som de är (en per rad)",
         layerNameOverrides: "Dina översättningar (JSON: name -> { locale: text })",
         layerNameOverridesBad: "Ännu inte giltig JSON; den sista giltiga versionen hålls.",

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Vertaalgeheugen-URL (map met <locale>.json)",
         layerNameMtUrl: "LibreTranslate server voor niet-vertaalde namen (facultatief)",
         layerNameMtKey: "LibreVertaal de API-sleutel (facultatief)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Bewaar deze namen zoals ze zijn (één per regel)",
         layerNameOverrides: "Uw vertalingen (JSON: naam -> { locale: tekst})",
         layerNameOverridesBad: "Nog niet geldig JSON; de laatste geldige versie wordt bewaard.",

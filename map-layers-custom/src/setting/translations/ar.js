@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Translation memory URL (folder with LIcale).json)",
         layerNameMtUrl: "خادم ليبر ترانسيل للأسماء غير المترجمة (اختياريا)",
         layerNameMtKey: "مفتاح \" ليبر ترانسل \" (اختياري)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "أبقي هذه الأسماء كما هي (واحدة لكل خط)",
         layerNameOverrides: "ترجماتكم (JSON: الاسم - { المحلية: النص })",
         layerNameOverridesBad: "Not valid JSON yet; the last valid version is kept.",

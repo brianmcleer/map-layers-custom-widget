@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL da memória de tradução",
         layerNameMtUrl: "LibreTraduzir servidor para nomes não traduzidos (opcional)",
         layerNameMtKey: "LibreTranslate API chave (opcional)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Mantenha esses nomes como são (um por linha)",
         layerNameOverrides: "Suas traduções",
         layerNameOverridesBad: "Ainda não é válido, a última versão válida é mantida.",

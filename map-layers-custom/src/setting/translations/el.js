@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL μνήμης μεταφράσεων (φάκελος με <locale>.json)",
         layerNameMtUrl: "Διακομιστής LibreTranslate για μη μεταφρασμένα ονόματα (προαιρετικά)",
         layerNameMtKey: "LibreTranslate κλειδί API (προαιρετικό)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Κρατήστε αυτά τα ονόματα όπως είναι (ένα ανά γραμμή)",
         layerNameOverrides: "Οι μεταφράσεις σας (JSON: όνομα -> {locale: text})",
         layerNameOverridesBad: "Δεν είναι έγκυρο JSON ακόμα· η τελευταία έγκυρη έκδοση διατηρείται.",

@@ -16,6 +16,10 @@ interface Props {
 
 const { useState, useCallback, useRef, useEffect } = React
 
+/** The scale range slider element to create: the native one when the SDK registers it. */
+export const scaleRangeSliderTag = (registry: { get: (name: string) => any } | null): string =>
+  registry && registry.get('arcgis-slider-scale-range') ? 'arcgis-slider-scale-range' : 'arcgis-scale-range-slider'
+
 const VALID_REGIONS = [
   'AE', 'AR', 'AT', 'AU', 'BE', 'BG', 'BO', 'BR', 'CA', 'CH', 'CI', 'CL', 'CN', 'CO', 'CR', 'CZ', 'DE',
   'DK', 'EE', 'EG', 'ES', 'FI', 'FR', 'GB', 'GL', 'GR', 'GT', 'HK', 'ID', 'IE', 'IL', 'IN', 'IQ', 'IS', 'IT',
@@ -44,7 +48,7 @@ const getStyle = (theme: IMThemeVariables) => {
       }
       .scale-range-slider-container {
         padding: 1rem;
-        arcgis-scale-range-slider {
+        arcgis-slider-scale-range, arcgis-scale-range-slider {
           --calcite-button-text-color: var(--sys-color-surface-overlay-text);
           --calcite-dropdown-item-background-color-hover: var(--sys-color-action-hover);
           --arcgis-scale-range-slider-segment-color: var(--sys-color-action-selected);
@@ -65,12 +69,13 @@ export default function VisibilityRangeSlider (props: Props) {
   const sliderRef = useRef<HTMLDivElement>(null)
   const theme = useTheme()
 
-  // <arcgis-scale-range-slider> in place of the ScaleRangeSlider widget class
-  // (deprecated in SDK 5.0).
+  // <arcgis-slider-scale-range>, the native scale range slider Esri recommends over the
+  // wrapped <arcgis-scale-range-slider> (Esri's 1.22 widget uses it). Older SDKs that do not
+  // register it get the wrapped one, so the panel still works there.
   useEffect(() => {
     const host = sliderRef.current
     if (!host) return
-    const slider: any = document.createElement('arcgis-scale-range-slider')
+    const slider: any = document.createElement(scaleRangeSliderTag(typeof customElements !== 'undefined' ? customElements : null))
     slider.className = 'scale-range-slider'
     slider.view = widget.jmvFromMap.view
     slider.layer = listItem.layer

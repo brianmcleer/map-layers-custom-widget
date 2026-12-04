@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL de la mémoire de traduction (dossier avec <locale>.json)",
         layerNameMtUrl: "Serveur LibreTrail pour noms non traduits (facultatif)",
         layerNameMtKey: "LibreTrail clé API (facultatif)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Gardez ces noms comme ils sont (un par ligne)",
         layerNameOverrides: "Vos traductions (JSON: nom -> { locale: texte })",
         layerNameOverridesBad: "Pas encore valide JSON ; la dernière version valide est conservée.",

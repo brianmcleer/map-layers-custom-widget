@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "번역 메모리 URL (<locale>.json로 폴더)",
         layerNameMtUrl: "LibreTranslate 서버 (선택 사항)",
         layerNameMtKey: "LibreTranslate API 키 (옵션)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "이 이름을 그대로 유지하십시오 (라인당 1 개)",
         layerNameOverrides: "번역 (JSON: name -> { locale: text})",
         layerNameOverridesBad: "아직 유효한 JSON이 아닙니다; 마지막 유효한 버전은 유지됩니다.",

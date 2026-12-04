@@ -32,7 +32,7 @@ A customized version of Esri's Map Layers widget for ArcGIS Experience Builder. 
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19 through 1.21 (built and tested on these; they run React 19).
+- ArcGIS Experience Builder Developer Edition 1.22 (Maps SDK for JavaScript 5.2). Releases up to 1.54.0 were built on 1.19 through 1.21; this one uses Maps SDK 5.2 names and falls back where an older SDK lacks them, but it is built and checked on 1.22.
 - Experience Builder 1.18 and earlier run React 18 and are not supported.
 
 ## Install
@@ -73,24 +73,25 @@ This means the widget name is registered more than once, so a second copy is pre
 
 If removing one copy makes the widget disappear from the Entrypoint list entirely, the copy that remains is nested too deep. Move it so the manifest is directly inside the widget folder.
 
-## Visual Studio (EB 1.21)
+## Visual Studio (EB 1.21 and later)
 
-Webpack (`npm start` in `client`) is the only type authority. Visual Studio's Error List is a separate, IDE-only analysis, and on EB 1.21 (pnpm) it cannot read `client\node_modules`, which shows up as `IDE1100 Access to the path ... is denied` plus a flood of jimu-core errors. This widget ships a self-contained `tsconfig.json` (no `paths`, classic `jsx: "react"`, `noEmit`) and two type-only shim files so the Error List reads zero without touching the build:
+Webpack (`npm start` in `client`) is the only type authority. Visual Studio's Error List is a separate, IDE-only analysis, and on EB 1.21 and later (pnpm) it cannot read `client\node_modules`, which shows up as `IDE1100 Access to the path ... is denied` plus a flood of jimu-core errors. This widget ships a self-contained `tsconfig.json` (no `paths`, `jsx: "react-jsx"` with `jsxImportSource: "@emotion/react"` to match the client, `noEmit`) and three type-only shim files so the Error List reads zero without touching the build:
 
 - `src/exb-editor-shims.d.ts` is the shared editor master copied from the widget family. Do not edit it; copy a newer master in when the family updates it.
-- `src/typings.d.ts` holds the declarations this widget needs on top of the master (extra jimu members, named icon exports, `shpjs`).
+- `src/typings.d.ts` holds the declarations this widget needs on top of the master (extra jimu members, named icon exports, `reactiveUtils`, `shpjs`).
+- `src/vendor-shims.d.ts` declares the `arcgis-map-components` side-effect import.
 
 Open the widget folder on its own (`File > Open > Folder`), not `client`. To verify from a terminal opened in the widget folder (Command Prompt or PowerShell, regular user): `npx tsc -p .` should report 0 errors (add `--ignoreDeprecations 6.0` with TypeScript 6). If the Error List still shows jimu-core files, close Visual Studio, delete the widget's `.vs` folder, and reopen.
 
 ## Tests
 
-`tests/` holds Node tests for the help guide that run without Experience Builder (Command Prompt or PowerShell, regular user, from the widget folder):
+`tests/` holds Node tests that run without Experience Builder (Command Prompt or PowerShell, regular user, from the widget folder):
 
 ```
 node --test tests/*.cjs
 ```
 
-They check that every help string resolves, that feature gating hides the text for switched-off features, that the writing rules hold (no em dashes, no jargon, control names spelled as the interface spells them), and that the files copied from the widget family are still byte-identical to the masters.
+They cover the pure helpers in `src/runtime/lib`, the Maps SDK rules from the Esri check (no Accessor `.watch()`, 5.2 operator names, the native scale range slider), and the help guide: every help string resolves, that feature gating hides the text for switched-off features, that the writing rules hold (no em dashes, no jargon, control names spelled as the interface spells them), and that the files copied from the widget family are still byte-identical to the masters.
 
 ## Feedback
 

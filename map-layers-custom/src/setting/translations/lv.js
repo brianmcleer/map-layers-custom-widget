@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Tulkošanas atmiņas URL (mape ar < locale>. json)",
         layerNameMtUrl: "LibreTulkot serveri netulkotiem nosaukumiem (nav obligāti)",
         layerNameMtKey: "LibreTulko API atslēgu (pēc izvēles)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Saglabāt šos vārdus kā tie ir (viens katrā rindā)",
         layerNameOverrides: "Jūsu tulkojumi (JSON: name -> {locale: text})",
         layerNameOverridesBad: "Vēl nav derīgs JSON; tiek saglabāta pēdējā derīgā versija.",

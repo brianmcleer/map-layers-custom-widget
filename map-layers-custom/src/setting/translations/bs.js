@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL memorije za prijevod (direktorij sa <locale>.json)",
         layerNameMtUrl: "LibreTranslate server za neprevedena imena (opcija)",
         layerNameMtKey: "LibreTranslate API ključ (opcionalno)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Zadrži ova imena onakva kakva su (jedna po liniji)",
         layerNameOverrides: "Vaši prijevodi (JSON: name -> {locale: text})",
         layerNameOverridesBad: "Nije još važeća JSON; posljednja ispravna verzija se čuva.",

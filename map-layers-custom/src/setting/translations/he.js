@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "כתובת זיכרון תרגום (folder with <locale>.json)",
         layerNameMtUrl: "Libreתרגםe server for untranslated name (אופציונלי)",
         layerNameMtKey: "מפתח API Libreתרגםe (אופציונלי)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "שמור את השמות האלה כפי שהם (אחד לכל קו)",
         layerNameOverrides: "התרגומים שלך (JSON: < Locale: טקסט }",
         layerNameOverridesBad: "עדיין לא תקף את ג'ייסון; הגרסה האחרונה תקפה נשמרת.",

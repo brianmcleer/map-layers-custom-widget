@@ -2,6 +2,23 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.54.1 (2026-12-04)
+
+Esri check against Experience Builder 1.22 (Maps SDK for JavaScript 5.2). No new features.
+
+- Changed: every Accessor `.watch('prop', ...)` (seven places: category panel, in-view filter, visible-layer count, layer telemetry, group open/close) is now `reactiveUtils.watch(() => obj.prop, ...)`. `watch()` is deprecated in Maps SDK 5.x.
+- Changed: the add-layer extent check uses the 5.2 operator names `projectExecute`, `projectIsLoaded` and `projectLoad` (the old `execute`, `isLoaded`, `load` are deprecated in 5.2), with the old names as a fallback on older SDKs.
+- Changed: the visibility range panel creates `<arcgis-slider-scale-range>`, the native slider Esri recommends over the wrapped `<arcgis-scale-range-slider>` and uses in its own 1.22 Map Layers widget. Falls back to the wrapped one where the native one is not registered.
+- Ported from Esri's 1.22 Map Layers widget: Knowledge Graph tables listed inside a Knowledge Graph layer get the table actions (`knowledgeGraphOptions` plus a listener on the nested table list, removed with the list); the options menu clears its previous content before it reopens so it does not flash; the table list does not build before the map view or data source exists; the table list is cleared with the layer list when the widget has no map or data source.
+- Fixed: a map widget that reported no view, or no map widget at all, could reach a call on a null view in `onActiveViewChange`. Now both cases clear the lists and stop, as in Esri's 1.22 widget.
+- Fixed: Flash no longer blinks the layer when the system asks for reduced motion; it just turns the layer on. `src/runtime/lib/motion.ts`.
+- Fixed: the LibreTranslate API key saved for layer-name translation is no longer written into an exported settings file, and the settings panel now says beside the box that anyone who opens the app can read it.
+- Added: `src/vendor-shims.d.ts` declares the `arcgis-map-components` side-effect import, so `npx tsc -p . --ignoreDeprecations 6.0` reports 0 errors (it reported 3 TS2882). Left out of the release zip like the other shims.
+- Tests: `tests/sdk-rules.test.cjs` (Maps SDK rules: no Accessor `.watch()`, no `esri/widgets`, 5.2 operator names, no `view.popup` or `highlightOptions`, no `__esri`, native scale slider, Knowledge Graph wiring, the null-view guard), `tests/motion.test.cjs`, `tests/settings-xml.test.cjs`, `tests/add-layer-labels.test.cjs`. 81 tests.
+- Changed: the Add Data "URL" tab title and the "WMS" and "WMTS" type labels come from the translation file like the rest of the panel (`urlTab`, `wmsService`, `wmtsService`). `tests/add-layer-labels.test.cjs`.
+- Docs: README requirements name Experience Builder 1.22; the Visual Studio section matches the tsconfig (`react-jsx`) and lists the new shim.
+- Not checked in a running app.
+
 ## 1.54.0 (2026-11-30)
 
 - Added: **favorites and saved views follow signed-in users** (`roamUserData`, under Enhanced options, off by default). The lists still live in the browser first, so nothing changes signed out, offline, or on a portal without the store. When the switch is on and the user is signed in, each list is copied to one row of a hosted table and read back on the next page load, on any computer. The newer copy wins whole (so a delete sticks); a browser that already had stars or views before the switch was turned on is merged with the stored row instead of replaced. Changes are sent about a second and a half after they are made.

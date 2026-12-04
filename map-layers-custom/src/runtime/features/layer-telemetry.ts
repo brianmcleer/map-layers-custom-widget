@@ -6,6 +6,7 @@
   same name that calls in here, so callers did not change.
 */
 import { beacon } from '../../shared/beacon'
+import * as reactiveUtils from 'esri/core/reactiveUtils'
 
 // ==================== Layer on/off telemetry ====================
 
@@ -30,9 +31,9 @@ export function setupLayerTelemetry (w: any, view: any) {
         // Broken layers: a layer whose load fails (bad URL, 403, 404, deleted item, token).
         if (lyr.declaredClass !== 'esri.layers.support.Sublayer') {
             if (lyr.loadStatus === 'failed') w.reportBrokenLayer(lyr, lyr.loadError, 'load')
-            else keep(lyr.watch('loadStatus', (st: string) => { if (st === 'failed') w.reportBrokenLayer(lyr, lyr.loadError, 'load') }))
+            else keep(reactiveUtils.watch(() => lyr.loadStatus, (st: string) => { if (st === 'failed') w.reportBrokenLayer(lyr, lyr.loadError, 'load') }))
         }
-        keep(lyr.watch('visible', (v: boolean) => {
+        keep(reactiveUtils.watch(() => lyr.visible, (v: boolean) => {
             if (v && w._autoParentOn.has(lyr)) { w._autoParentOn.delete(lyr); return }
             w.recordLayerEvent(!!v, w.layerPath(lyr))
         }))
@@ -41,8 +42,8 @@ export function setupLayerTelemetry (w: any, view: any) {
         else if (typeof lyr.when === 'function' && lyr.declaredClass !== 'esri.layers.support.Sublayer') {
             lyr.when(() => { if (!w._unmounted && lyr.sublayers) watchSublayers(lyr.sublayers) }).catch(() => { /* failed layers have nothing to watch */ })
         }
-        if (lyr.declaredClass === 'esri.layers.support.Sublayer' && typeof lyr.watch === 'function') {
-            keep(lyr.watch('sublayers', (coll: any) => watchSublayers(coll)))
+        if (lyr.declaredClass === 'esri.layers.support.Sublayer') {
+            keep(reactiveUtils.watch(() => lyr.sublayers, (coll: any) => watchSublayers(coll)))
         }
     }
     map.allLayers.forEach((l: any) => watchOne(l))

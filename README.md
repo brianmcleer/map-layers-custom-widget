@@ -35,7 +35,7 @@ If you clone the repository instead of using the zip, delete `map-layers-custom/
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19 through 1.21 (React 19). EB 1.18 and earlier are not supported.
+- ArcGIS Experience Builder Developer Edition 1.22 (Maps SDK for JavaScript 5.2, React 19). Releases up to 1.54.0 were built on 1.19 through 1.21. EB 1.18 and earlier are not supported.
 
 ## Publishing updates (for the maintainer)
 

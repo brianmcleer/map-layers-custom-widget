@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Tõlkemälu URL (kataloog <locale>.json)",
         layerNameMtUrl: "LibreTranslate server tõlkimata nimedele (valikuline)",
         layerNameMtKey: "LibreTranslate API võti (valikuline)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Hoidke need nimed nagu nad on (üks rea kohta)",
         layerNameOverrides: "Teie tõlked (JSON: name -> { locale: text })",
         layerNameOverridesBad: "JSON ei ole veel kehtiv; viimane kehtiv versioon säilitatakse.",

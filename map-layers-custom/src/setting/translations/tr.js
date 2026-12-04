@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "Çeviri bellek URL (<locale>.json)",
         layerNameMtUrl: "LibreTranslate server for untranslated names (optional)",
         layerNameMtKey: "LibreTranslate API anahtarı (optional)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Bu isimleri onların olduğu gibi tut (bir per line)",
         layerNameOverrides: "Çevirileriniz (JSON: name -> { locale: text })",
         layerNameOverridesBad: "Henüz geçerli değil JSON; son geçerli sürüm tutulur.",

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL de la memoria de la traducción (carpeta con)",
         layerNameMtUrl: "Servidor LibreTranslate para nombres no traducidos (opcional)",
         layerNameMtKey: "LibreTranslate API key (opcional)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Mantenga estos nombres como son (uno por línea)",
         layerNameOverrides: "Sus traducciones (JSON: nombre - { locale: text })",
         layerNameOverridesBad: "Aún no es válido JSON; se mantiene la última versión válida.",

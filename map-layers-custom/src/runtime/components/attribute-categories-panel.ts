@@ -12,6 +12,7 @@ import {
   buildCategoryExpression, categoryKey, domainLabels, rowsToValues, shownCount,
   type CategoryValue
 } from '../lib/attribute-categories'
+import * as reactiveUtils from 'esri/core/reactiveUtils'
 
 export interface CategoryPanelOptions {
   /** FeatureLayer, map service Sublayer, or any layer with definitionExpression and queryFeatures. */
@@ -69,9 +70,9 @@ export class CategoryPanel {
    */
   private watchOutsideChanges (): void {
     const layer = this.opts.layer
-    if (!layer || typeof layer.watch !== 'function') return
+    if (!layer) return
     try {
-      this.watchHandle = layer.watch('definitionExpression', (next: string) => {
+      this.watchHandle = reactiveUtils.watch(() => layer.definitionExpression, (next: string) => {
         if (this.destroyed) return
         const normalized = typeof next === 'string' && next.trim() ? next : null
         if (normalized === this.lastApplied) return

@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "翻译内存 URL( 有<locale>. json 的文件夹)",
         layerNameMtUrl: "未翻译名称的自由翻译服务器( 可选)",
         layerNameMtKey: "LibreTranslate API 密钥( 可选)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "保持这些名称的原样( 每行一个)",
         layerNameOverrides: "您的翻译( JSON: name - > { locate: text })",
         layerNameOverridesBad: "尚未有效的 JSON; 保存最后一个有效的版本 。",

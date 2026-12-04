@@ -5,6 +5,7 @@
   Moved out of widget.tsx in 1.53.0, code unchanged. Each function takes the widget
   instance (w); the widget keeps a one-line method of the same name that calls in here.
 */
+import * as reactiveUtils from 'esri/core/reactiveUtils'
 
 // Watches the map's top-level layer collection. When a layer is added there
 // at runtime (e.g. dragged out of a group), promote it so the whitelist
@@ -141,7 +142,7 @@ export function watchLayerItemsVisibility (w: any, items: any, isTopLevel: boole
             }
 
             // Set up the visibility watcher
-            const handle = item.layer.watch('visible', (visible) => {
+            const handle = reactiveUtils.watch(() => item.layer.visible, (visible) => {
                 // When a layer is switched on, make sure its parent group
                 // layers are on too — otherwise a surfaced sub-layer whose
                 // group is off will tick on but never render.
@@ -169,7 +170,7 @@ export function watchLayerItemsVisibility (w: any, items: any, isTopLevel: boole
                 (item as any)._itemVisibilityHandle.remove();
             }
 
-            const itemHandle = item.watch('visible', (visible) => {
+            const itemHandle = reactiveUtils.watch(() => item.visible, (visible) => {
                 // For top-level group layers: always keep them expanded
                 if (isTopLevel) {
                     item.open = true;

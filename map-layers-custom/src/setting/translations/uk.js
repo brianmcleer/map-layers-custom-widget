@@ -80,6 +80,7 @@ System.register([], function (e) {
         layerNameMemoryUrl: "URL-адреса пам'яті перекладу (папер з <locale>.json)",
         layerNameMtUrl: "Сервер LibreTranslate для неперекладних імен (за бажанням)",
         layerNameMtKey: "LibreTranslate API ключ (необов'язково)",
+        layerNameMtKeyNote: "Anyone who opens the app can read this key. Use a key made for this app only, with a low request limit, or leave it empty. Settings export leaves it out.",
         layerNameKeep: "Зберігати ці імена, як вони (один рядок)",
         layerNameOverrides: "Переклади (JSON: name ->",
         layerNameOverridesBad: "Не дійсний JSON ще; останній дійсний варіант зберігається.",

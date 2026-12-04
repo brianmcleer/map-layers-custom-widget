@@ -44,8 +44,13 @@ const extentToWgs84 = async (view: any): Promise<number[] | null> => {
     const wkid = ext.spatialReference?.wkid
     if (wkid === 4326) return [ext.xmin, ext.ymin, ext.xmax, ext.ymax]
     const [projectOperator, SpatialReference] = await loadArcGISJSAPIModules(['esri/geometry/operators/projectOperator', 'esri/geometry/SpatialReference'])
-    if (typeof projectOperator.isLoaded === 'function' && !projectOperator.isLoaded()) await projectOperator.load()
-    const out: any = projectOperator.execute(ext, new SpatialReference({ wkid: 4326 }))
+    // Maps SDK 5.2 renamed the operator functions (execute -> projectExecute and so on);
+    // the old names are deprecated, so use the new ones and fall back on older SDKs.
+    const isLoaded = projectOperator.projectIsLoaded ?? projectOperator.isLoaded
+    const load = projectOperator.projectLoad ?? projectOperator.load
+    const project = projectOperator.projectExecute ?? projectOperator.execute
+    if (typeof isLoaded === 'function' && !isLoaded()) await load()
+    const out: any = project(ext, new SpatialReference({ wkid: 4326 }))
     if (!out) return null
     return [out.xmin, out.ymin, out.xmax, out.ymax]
   } catch (e) {
@@ -61,8 +66,8 @@ const URL_TYPES: Array<{ id: string, label: string, module?: string, sample: str
   { id: 'auto', get label () { return __t("autoDetectServiceUrlOrItem") }, sample: 'https://services.arcgis.com/…/FeatureServer  ·  or a 32-char item ID' },
   { id: 'arcgis', get label () { return __t("arcGISWebService") }, module: 'esri/layers/Layer', sample: 'https://services.arcgis.com/<org>/arcgis/rest/services/<name>/FeatureServer' },
   { id: 'vectortile', get label () { return __t("vectorTileService") }, module: 'esri/layers/VectorTileLayer', sample: 'https://<host>/arcgis/rest/services/<name>/VectorTileServer' },
-  { id: 'wms', label: 'WMS', module: 'esri/layers/WMSLayer', sample: 'https://<host>/geoserver/wms?service=WMS&request=GetCapabilities' },
-  { id: 'wmts', label: 'WMTS', module: 'esri/layers/WMTSLayer', sample: 'https://<host>/service/wmts/1.0.0/WMTSCapabilities.xml' },
+  { id: 'wms', get label () { return __t("wmsService") }, module: 'esri/layers/WMSLayer', sample: 'https://<host>/geoserver/wms?service=WMS&request=GetCapabilities' },
+  { id: 'wmts', get label () { return __t("wmtsService") }, module: 'esri/layers/WMTSLayer', sample: 'https://<host>/service/wmts/1.0.0/WMTSCapabilities.xml' },
   { id: 'geojson', get label () { return __t("geoJSONWebLink") }, module: 'esri/layers/GeoJSONLayer', sample: 'https://<host>/data.geojson' },
   { id: 'csv', get label () { return __t("csvWebLink") }, module: 'esri/layers/CSVLayer', sample: 'https://<host>/data.csv' },
   { id: 'kml', get label () { return __t("kmlWebLink") }, module: 'esri/layers/KMLLayer', sample: 'https://<host>/data.kml' }
@@ -430,7 +435,7 @@ export default function AddLayer (props: AddLayerProps) {
       >
         <div css={getBodyStyle(theme)}>
           <Tabs type='underline' fill value={tab} onChange={(v: any) => setTab(v)}>
-            <Tab id='url' title='URL'>
+            <Tab id='url' title={translate('urlTab')}>
               <div className='al-tabpanel'>
                 <div className='al-intro'>{translate('addALayerThatAlreadyLives')}</div>
                 <div className='al-field'>

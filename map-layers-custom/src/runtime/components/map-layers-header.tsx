@@ -20,6 +20,7 @@ import type { PresetViewProp } from './layer-views'
 import { getFavorites, subscribeFavorites } from '../lib/favorites'
 import { captureVisibility, clearUndo, peekUndo, popUndo, pushUndo, recordUndo, restoreVisibility, subscribeUndo } from '../lib/visibility-history'
 import { collectTargets, countInView, inViewTotal, keepInView, type CountFn } from '../lib/in-view'
+import * as reactiveUtils from 'esri/core/reactiveUtils'
 
 interface MapLayersHeaderProps {
     theme: IMThemeVariables
@@ -577,7 +578,7 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
         run()
         let handle: any = null
         try {
-            handle = view.watch('stationary', (stationary: boolean) => {
+            handle = reactiveUtils.watch(() => view.stationary, (stationary: boolean) => {
                 if (!stationary) return
                 if (timer) window.clearTimeout(timer)
                 timer = window.setTimeout(run, IN_VIEW_SETTLE_MS)
@@ -626,7 +627,7 @@ export default function MapLayersHeader(props: MapLayersHeaderProps) {
             allLayers.forEach((layer: any) => {
                 if (!isCountableLayer(layer)) return
                 try {
-                    handles.push(layer.watch('visible', refresh))
+                    handles.push(reactiveUtils.watch(() => layer.visible, refresh))
                 } catch (e) { /* not all layers support watch */ }
             })
         }
