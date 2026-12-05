@@ -510,12 +510,12 @@
         "ca": {
           "file": "9befdca2101a",
           "counts": {
-            "esri": 282,
+            "esri": 284,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 6,
+            "machine": 4,
             "stale": 0,
             "missing": 0
           },
@@ -534,16 +534,6 @@
               "t": "URL",
               "src": "machine",
               "h": "0e2d9b0777a4"
-            },
-            "wmsService": {
-              "t": "WMSComment",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "WMTSComment",
-              "src": "machine",
-              "h": "e05e6e250fa8"
             },
             "urlTab": {
               "t": "URL",
@@ -885,8 +875,8 @@
         "et": {
           "file": "70de0ff476fe",
           "counts": {
-            "esri": 283,
-            "esri-check": 4,
+            "esri": 282,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -1345,12 +1335,12 @@
         "ja": {
           "file": "4201d13cadde",
           "counts": {
-            "esri": 278,
+            "esri": 280,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 15,
+            "machine": 13,
             "stale": 0,
             "missing": 0
           },
@@ -1395,16 +1385,6 @@
               "src": "machine",
               "h": "97f3197039c2"
             },
-            "wmsService": {
-              "t": "WMSについて",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "ツイート",
-              "src": "machine",
-              "h": "e05e6e250fa8"
-            },
             "kmlWebLink": {
               "t": "KML(ウェブリンク)",
               "src": "machine",
@@ -1435,12 +1415,12 @@
         "ko": {
           "file": "9ec4328888db",
           "counts": {
-            "esri": 272,
+            "esri": 274,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 2,
-            "machine": 17,
+            "machine": 15,
             "stale": 0,
             "missing": 0
           },
@@ -1499,16 +1479,6 @@
               "t": "자동 탐지 (서비스 URL 또는 항목 ID)",
               "src": "machine",
               "h": "97f3197039c2"
-            },
-            "wmsService": {
-              "t": "사이트맵",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "사이트맵",
-              "src": "machine",
-              "h": "e05e6e250fa8"
             },
             "csvWebLink": {
               "t": "CSV (웹 링크)",
@@ -2375,12 +2345,12 @@
         "zh-cn": {
           "file": "b50f410a4d24",
           "counts": {
-            "esri": 275,
+            "esri": 277,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 16,
+            "machine": 14,
             "stale": 0,
             "missing": 0
           },
@@ -2425,16 +2395,6 @@
               "src": "machine",
               "h": "97f3197039c2"
             },
-            "wmsService": {
-              "t": "妇女",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "妇女",
-              "src": "machine",
-              "h": "e05e6e250fa8"
-            },
             "csvWebLink": {
               "t": "CSV (网络链接)",
               "src": "machine",
@@ -2470,27 +2430,16 @@
         "uk": {
           "file": "44fa2b212505",
           "counts": {
-            "esri": 289,
+            "esri": 291,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 2,
+            "machine": 0,
             "stale": 0,
             "missing": 0
           },
-          "entries": {
-            "wmsService": {
-              "t": "ВМС",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "ВМТС",
-              "src": "machine",
-              "h": "e05e6e250fa8"
-            }
-          }
+          "entries": {}
         },
         "vi": {
           "file": "abc7b8ebe621",
@@ -2535,12 +2484,12 @@
         "zh-hk": {
           "file": "e98f610e0759",
           "counts": {
-            "esri": 279,
+            "esri": 281,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 12,
+            "machine": 10,
             "stale": 0,
             "missing": 0
           },
@@ -2574,16 +2523,6 @@
               "t": "自動偵測( 服務網址或項目ID)",
               "src": "machine",
               "h": "97f3197039c2"
-            },
-            "wmsService": {
-              "t": "文字管理",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "月球",
-              "src": "machine",
-              "h": "e05e6e250fa8"
             },
             "csvWebLink": {
               "t": "CSV (網頁連結)",
@@ -2610,12 +2549,12 @@
         "zh-tw": {
           "file": "e98f610e0759",
           "counts": {
-            "esri": 279,
+            "esri": 281,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 12,
+            "machine": 10,
             "stale": 0,
             "missing": 0
           },
@@ -2649,16 +2588,6 @@
               "t": "自動偵測( 服務網址或項目ID)",
               "src": "machine",
               "h": "97f3197039c2"
-            },
-            "wmsService": {
-              "t": "文字管理",
-              "src": "machine",
-              "h": "89aa6e8c5aeb"
-            },
-            "wmtsService": {
-              "t": "月球",
-              "src": "machine",
-              "h": "e05e6e250fa8"
             },
             "csvWebLink": {
               "t": "CSV (網頁連結)",

@@ -4,7 +4,7 @@
 
 A customized ArcGIS Experience Builder Map Layers widget for the City of Grand Junction, CO. It extends Esri's stock Map Layers widget with auto-include of new sub-layers, pick-one groups, layer focus (isolate), add data, imagery nearby, master opacity, a basemap switcher, a legend panel, saved and preset views, shareable layer links, favorites, a layer health check, broken layer reports, and enhanced search and batch tools.
 
-The downloadable widget lives in the `map-layers-custom` subfolder. Download a release, drop that folder into your Experience Builder install, and run the standard client `npm install`. See the widget's own README for the feature list and install steps.
+The downloadable widget lives in the `map-layers-custom` subfolder. Download a release, drop that folder into your Experience Builder install, and run the standard client install (`pnpm install` on Experience Builder 1.21 and later). See the widget's own README for the feature list and install steps.
 
 ## Repository layout
 
