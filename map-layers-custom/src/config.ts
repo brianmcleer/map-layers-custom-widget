@@ -16,6 +16,10 @@ export interface Config {
   reorderLayers?: boolean
   searchLayers?: boolean
   expandAllLayers?: boolean
+  /** Keep top-level group layers open. Undefined means on, so apps configured
+   *  before 1.55.0 keep the old behavior. Off: groups start closed (unless
+   *  expandAllLayers) and stay as the user leaves them. */
+  openTopLevelGroups?: boolean
   showTables?: boolean
   popup?: boolean
   visibilityRange?: boolean

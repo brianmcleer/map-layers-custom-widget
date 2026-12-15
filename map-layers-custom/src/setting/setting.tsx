@@ -116,7 +116,7 @@ WidgetSettingState
     'useTickBoxes', 'showAllLegend', 'reorderLayers', 'searchLayers',
     'expandAllLayers', 'showTables', 'popup', 'visibilityRange', 'layerBatchOptions',
     'changeSymbolForRuntimeLayers', 'soloLayer', 'showLayerCount', 'collapsibleList',
-    'startCollapsed', 'filterPlaceholder', 'enableLayerViews', 'autoShowParentLayers',
+    'startCollapsed', 'filterPlaceholder', 'enableLayerViews', 'autoShowParentLayers', 'openTopLevelGroups',
     'extraLayerTools', 'enableAddLayer', 'enableMasterOpacity', 'enableBasemapSwitcher',
     'enableLegendPanel', 'toolFlash', 'toolCopyUrl', 'toolRefresh', 'toolDetails',
     'toolSpotlight', 'toolMove', 'symbolOption', 'enablePickOneGroups',

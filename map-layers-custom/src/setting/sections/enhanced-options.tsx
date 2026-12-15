@@ -58,6 +58,14 @@ export function getEnhancedOptionsContent (w: any) {
           onChange={(evt) => { w.onOptionsChanged(evt.target.checked, 'autoShowParentLayers') }}
         />
       </SettingRow>
+      <SettingRow tag='label' label={w.getFormattedMessage('openTopLevelGroups')}>
+        <Switch
+          className='can-x-switch'
+          checked={(w.props.config ? w.props.config.openTopLevelGroups !== false : true)}
+          data-key='openTopLevelGroups'
+          onChange={(evt) => { w.onOptionsChanged(evt.target.checked, 'openTopLevelGroups') }}
+        />
+      </SettingRow>
       {w.getSwitchOption('soloLayer')}
       <SettingRow tag='label' label={w.getFormattedMessage('enablePickOneGroups')}>
         <Switch

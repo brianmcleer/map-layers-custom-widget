@@ -2614,8 +2614,8 @@
       }
     },
     "setting": {
-      "en": "08057b333685",
-      "keys": 124,
+      "en": "b669418724ba",
+      "keys": 125,
       "hashes": {
         "sourceLabel": "6da13addb000",
         "sourceDescript": "3ce702e26c07",
@@ -2647,6 +2647,7 @@
         "enhancedOptionsLabel": "87215c958f7a",
         "enhancedOptionsDesc": "0659c8458bdf",
         "autoShowParentLayers": "7c110a3e5d74",
+        "openTopLevelGroups": "c9a79c2de4b4",
         "soloLayer": "93f8c82ebad8",
         "enablePickOneGroups": "02d72b9bf65b",
         "pickOneGroupsLabel": "e71f4b6ec071",
@@ -2744,14 +2745,14 @@
       },
       "locales": {
         "ar": {
-          "file": "3e0701ec4d9b",
+          "file": "bf011c9195d1",
           "counts": {
             "esri": 114,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 9,
+            "machine": 10,
             "stale": 0,
             "missing": 1
           },
@@ -2765,6 +2766,11 @@
               "t": "Prefix to strip (regular expression, case-insensitive)",
               "src": "machine",
               "h": "e361c4daabe8"
+            },
+            "layerNameMtKeyNote": {
+              "t": "أي شخص يفتح التطبيق يمكنه قراءة هذا المفتاح استخدام مفتاح لهذا التطبيق فقط، مع حد أدنى من الطلب، أو تركه فارغا. وضع الصادرات يتركها.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverrides": {
               "t": "ترجماتكم (JSON: الاسم - { المحلية: النص })",
@@ -2804,70 +2810,94 @@
           }
         },
         "bg": {
-          "file": "3d3e399710aa",
+          "file": "7e289c5d49cd",
           "counts": {
             "esri": 123,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Всеки, който отвори приложението може да прочете този ключ. Използвайте ключ, направен само за това приложение, с нисък лимит на заявка, или го оставете празен. Настройката за износ го изключва.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "bs": {
-          "file": "7bbceb0ee21a",
+          "file": "cb4c8bdc8fd6",
           "counts": {
             "esri": 123,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Svako ko otvori aplikaciju može pročitati ovaj ključ. Koristite ključ napravljen samo za ovu aplikaciju, sa ograničenjem niskog zahtjeva, ili ga ostavite praznog. Postavke izvoza ga izostavljaju.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "ca": {
-          "file": "643e2e6efff9",
+          "file": "6e158a03c9b2",
           "counts": {
             "esri": 122,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Qualsevol que obri l'aplicació pot llegir aquesta clau. Useu una clau per a aquesta aplicació només, amb un límit de petició baix, o deixeu- la buida. L' arranjament exporta les deixa.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "cs": {
-          "file": "73e4319fbb45",
+          "file": "77cd2417a8a9",
           "counts": {
             "esri": 122,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Každý, kdo otevře aplikaci, si může přečíst tento klíč. Použijte klíč vytvořený pouze pro tuto aplikaci, s nízkým limitem požadavku, nebo jej nechte prázdný. Nastavení export to vynechává.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "da": {
-          "file": "8a907174953f",
+          "file": "94072b3afe95",
           "counts": {
             "esri": 122,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -2876,22 +2906,32 @@
               "t": "Juster lagets gennemsigtighed.",
               "src": "existing",
               "h": "535b81b2c056"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Alle der åbner appen kan læse denne nøgle. Brug en nøgle lavet til denne app kun, med en lav forespørgsel grænse, eller lad det være tomt. Indstillinger eksport udelader det.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "de": {
-          "file": "ed77aac0286f",
+          "file": "5baec82bc789",
           "counts": {
             "esri": 121,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1,
+            "machine": 2,
             "stale": 0,
             "missing": 1
           },
           "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Wer die App öffnet, kann diesen Schlüssel lesen. Verwenden Sie einen Schlüssel, der nur für diese App mit einem niedrigen Anforderungslimit erstellt wurde, oder lassen Sie ihn leer. Settings Export lässt es aus.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            },
             "enableBasemapSwitcher": {
               "t": "Basemap Switcher (Header)",
               "src": "machine",
@@ -2900,14 +2940,14 @@
           }
         },
         "el": {
-          "file": "bcaa0ee5a4dd",
+          "file": "245c63d84189",
           "counts": {
             "esri": 122,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -2916,32 +2956,43 @@
               "t": "Εστίαση σε",
               "src": "existing",
               "h": "0a0075fdea0c"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Οποιοσδήποτε ανοίγει την εφαρμογή μπορεί να διαβάσει αυτό το κλειδί. Χρησιμοποιήστε ένα κλειδί φτιαγμένο μόνο για αυτή την εφαρμογή, με χαμηλό όριο αίτησης, ή αφήστε το άδειο. Οι ρυθμίσεις εξαγωγής το αφήνουν εκτός.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "es": {
-          "file": "b25273493c53",
+          "file": "7a75ca2d74f1",
           "counts": {
             "esri": 122,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Cualquier persona que abra la aplicación puede leer esta clave. Utilice una clave hecha para esta aplicación sólo, con un límite de baja solicitud, o déjela vacía. La exportación de ajustes lo deja fuera.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "et": {
-          "file": "56759d35cbc2",
+          "file": "b4ee9bd4e10a",
           "counts": {
             "esri": 122,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -2950,27 +3001,18 @@
               "t": "Määrake, milliseid kihte igal kaardil kuvatakse.",
               "src": "existing",
               "h": "0f6adf7f686a"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Igaüks, kes avab rakenduse, võib seda võtit lugeda. Kasutage ainult selle rakenduse jaoks tehtud võtit, millel on madal päringu limiit, või jätke see tühjaks. Seadistused Eksport jätab selle välja.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "fi": {
-          "file": "960767e3bd1b",
+          "file": "ae97b2d21fb4",
           "counts": {
             "esri": 123,
-            "esri-check": 0,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "fr": {
-          "file": "2367984c3194",
-          "counts": {
-            "esri": 122,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
@@ -2980,26 +3022,56 @@
             "missing": 1
           },
           "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Jokainen, joka avaa sovelluksen, voi lukea tämän avaimen. Käytä vain tätä sovellusta varten tehtyä avainta, jonka pyyntöraja on alhainen, tai jätä se tyhjäksi. Asetukset vienti jättää sen pois.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "fr": {
+          "file": "2b8f28c14973",
+          "counts": {
+            "esri": 122,
+            "esri-check": 0,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 2,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
             "sourceLabel": {
               "t": "Source",
               "src": "machine",
               "h": "6da13addb000"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Quiconque ouvre l'application peut lire cette clé. Utilisez une clé créée pour cette application uniquement, avec une faible limite de demande, ou laissez-la vide. L'exportation de paramètres laisse tomber.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "he": {
-          "file": "a67b3194fcfd",
+          "file": "bd26fd5380ab",
           "counts": {
             "esri": 118,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 5,
+            "machine": 6,
             "stale": 0,
             "missing": 1
           },
           "entries": {
+            "layerNameMtKeyNote": {
+              "t": "מי פותח את האפליקציה יכול לקרוא את המפתח הזה. השתמש מפתח שנעשה עבור אפליקציה זו בלבד, עם הגבלת בקשה נמוכה, או להשאיר אותה ריקה. הגדרות היצוא עוזבות אותו.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            },
             "enableAddLayer": {
               "t": "הוסף שכבה מ-URL (ראש)",
               "src": "machine",
@@ -3028,42 +3100,54 @@
           }
         },
         "hr": {
-          "file": "4893bfccfa08",
+          "file": "8e9c2c4ec700",
           "counts": {
             "esri": 123,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Svatko tko otvori aplikaciju može pročitati ovaj ključ. Koristite ključ napravljen samo za ovu aplikaciju, s ograničenjem niskog zahtjeva, ili ostavite prazan. Postavke izvoza ga izostavlja.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "hu": {
-          "file": "4e2c8f6cb856",
+          "file": "023a418e99d8",
           "counts": {
             "esri": 122,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Bárki, aki megnyitja az alkalmazást, elolvashatja ezt a kulcsot. Csak ehhez az alkalmazáshoz használható kulcs, alacsony igénylési limit mellett, vagy üresen hagyja. Az export beállításai kihagyják.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "id": {
-          "file": "bdc550fa757a",
+          "file": "74144fca3c7c",
           "counts": {
             "esri": 120,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 2,
+            "machine": 3,
             "stale": 0,
             "missing": 1
           },
@@ -3073,6 +3157,11 @@
               "src": "machine",
               "h": "6b997154a8b2"
             },
+            "layerNameMtKeyNote": {
+              "t": "Siapapun yang membuka aplikasi dapat membaca kunci ini. Gunakan kunci yang dibuat untuk aplikasi ini saja, dengan batas permintaan yang rendah, atau biarkan kosong. Ekspor pengaturan membiarkannya keluar.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            },
             "flashLayer": {
               "t": "Flash / locate",
               "src": "machine",
@@ -3081,28 +3170,34 @@
           }
         },
         "it": {
-          "file": "854810a55723",
+          "file": "5915a11a1df2",
           "counts": {
             "esri": 122,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Chiunque apra l'app può leggere questa chiave. Utilizzare una chiave fatta per questa applicazione solo, con un limite di richiesta basso, o lasciare vuoto. Le impostazioni di esportazione lo lasciano fuori.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "ja": {
-          "file": "1adeb9329d01",
+          "file": "36273a77dec2",
           "counts": {
             "esri": 113,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 9,
+            "machine": 10,
             "stale": 0,
             "missing": 1
           },
@@ -3111,6 +3206,11 @@
               "t": "バッチオプションに「エクスポートレイヤーリスト(CSV)」を追加",
               "src": "machine",
               "h": "a2547b86d5d2"
+            },
+            "layerNameMtKeyNote": {
+              "t": "アプリを開いた方は、このキーをお読みください。 このアプリで作られたキーは、リクエストの制限が低いか、空のままにしてください。 設定のエクスポートはそれを残します。",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverridesBad": {
               "t": "有効なJSONがまだ有効ではありません。最後の有効なバージョンは保持されます。",
@@ -3155,14 +3255,14 @@
           }
         },
         "ko": {
-          "file": "6b2cde7d33e0",
+          "file": "48b33181008f",
           "counts": {
             "esri": 110,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 2,
-            "machine": 7,
+            "machine": 8,
             "stale": 0,
             "missing": 1
           },
@@ -3176,6 +3276,11 @@
               "t": "확대",
               "src": "existing",
               "h": "0a0075fdea0c"
+            },
+            "layerNameMtKeyNote": {
+              "t": "앱을 열 사람은이 키를 읽을 수 있습니다. 이 앱에서만 만든 키를 사용하여, 낮은 요청 제한으로, 또는 빈 상태로. 설정 내보내기가 나옵니다.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverridesBad": {
               "t": "아직 유효한 JSON이 아닙니다; 마지막 유효한 버전은 유지됩니다.",
@@ -3215,14 +3320,14 @@
           }
         },
         "lt": {
-          "file": "ca254c19dafb",
+          "file": "8b19168eb337",
           "counts": {
             "esri": 122,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -3231,18 +3336,23 @@
               "t": "Pritraukti iki",
               "src": "existing",
               "h": "0a0075fdea0c"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Kiekvienas, kuris atidaro programą, gali perskaityti šį raktą. Naudokite tik šiai programėlei sukurtą raktą su žema užklausos riba arba palikite jį tuščią. Parametrai eksportuoti palieka jį.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "lv": {
-          "file": "f753d39ca7e9",
+          "file": "9ed4ffa7ccd6",
           "counts": {
             "esri": 121,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 2,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -3256,151 +3366,18 @@
               "t": "Izvēlēties slāņus, ko attēlot lietotājiem",
               "src": "existing",
               "h": "43b6d47bcdd3"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Ikviens, kurš atver lietotni, var izlasīt šo atslēgu. Izmantojiet tikai šai programmai paredzēto atslēgu ar zemu pieprasījuma limitu vai atstājiet to tukšu. Iestatījumi eksportē atstāj to ārā.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "no": {
-          "file": "47d9d666797e",
+          "file": "278a42346cf6",
           "counts": {
             "esri": 122,
-            "esri-check": 1,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "nl": {
-          "file": "b25667a6e487",
-          "counts": {
-            "esri": 122,
-            "esri-check": 1,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "pl": {
-          "file": "9ad8202c129d",
-          "counts": {
-            "esri": 122,
-            "esri-check": 0,
-            "community": 0,
-            "manual": 0,
-            "existing": 1,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {
-            "sourceLabel": {
-              "t": "Źródła",
-              "src": "existing",
-              "h": "6da13addb000"
-            }
-          }
-        },
-        "pt-br": {
-          "file": "72c3b2bf2b2b",
-          "counts": {
-            "esri": 123,
-            "esri-check": 0,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "pt-pt": {
-          "file": "25cdcf621eec",
-          "counts": {
-            "esri": 122,
-            "esri-check": 1,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "ro": {
-          "file": "b247ab8fe886",
-          "counts": {
-            "esri": 123,
-            "esri-check": 0,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "ru": {
-          "file": "1182c56d46c4",
-          "counts": {
-            "esri": 123,
-            "esri-check": 0,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "sk": {
-          "file": "fd2aa1225221",
-          "counts": {
-            "esri": 122,
-            "esri-check": 1,
-            "community": 0,
-            "manual": 0,
-            "existing": 0,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {}
-        },
-        "sl": {
-          "file": "c3eb375a35bd",
-          "counts": {
-            "esri": 121,
-            "esri-check": 1,
-            "community": 0,
-            "manual": 0,
-            "existing": 1,
-            "machine": 0,
-            "stale": 0,
-            "missing": 1
-          },
-          "entries": {
-            "goto": {
-              "t": "Povečaj na",
-              "src": "existing",
-              "h": "0a0075fdea0c"
-            }
-          }
-        },
-        "sr": {
-          "file": "dcd046d0b77a",
-          "counts": {
-            "esri": 121,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
@@ -3410,6 +3387,201 @@
             "missing": 1
           },
           "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Alle som åpner appen kan lese denne nøkkelen. Bruk kun en nøkkel som er laget for denne appen, med lav forespørselsgrense eller la den være tom. Innstillinger eksport etterlater det.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "nl": {
+          "file": "9bc7a5f9ef0a",
+          "counts": {
+            "esri": 122,
+            "esri-check": 1,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Iedereen die de app opent kan deze sleutel lezen. Gebruik een sleutel die alleen voor deze app is gemaakt, met een lage aanvraaglimiet, of laat deze leeg. Instellingen export laat het uit.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "pl": {
+          "file": "02c1174cdffb",
+          "counts": {
+            "esri": 122,
+            "esri-check": 0,
+            "community": 0,
+            "manual": 0,
+            "existing": 1,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "sourceLabel": {
+              "t": "Źródła",
+              "src": "existing",
+              "h": "6da13addb000"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Każdy, kto otworzy aplikację, może przeczytać ten klucz. Użyj klawisza stworzonego tylko dla tej aplikacji, z niskim limitem żądania, lub zostaw go puste. Ustawienia Eksportuj pomija to.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "pt-br": {
+          "file": "a47ca3c7bd40",
+          "counts": {
+            "esri": 123,
+            "esri-check": 0,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Qualquer um que abrir o aplicativo pode ler esta chave. Use uma chave feita para este aplicativo apenas, com um limite de solicitação baixo, ou deixe-o vazio. A exportação de configurações deixa de fora.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "pt-pt": {
+          "file": "374c5695d72e",
+          "counts": {
+            "esri": 122,
+            "esri-check": 1,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Qualquer um que abrir o aplicativo pode ler esta chave. Use uma chave feita para este aplicativo apenas, com um limite de solicitação baixo, ou deixá-lo vazio. A exportação das configurações deixa de fora.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "ro": {
+          "file": "5d95d8717a4d",
+          "counts": {
+            "esri": 123,
+            "esri-check": 0,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Oricine deschide aplicația poate citi această cheie. Utilizați o cheie făcută numai pentru această aplicație, cu o limită de cerere scăzută, sau lăsați-o goală. Setări de export o lasă afară.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "ru": {
+          "file": "0defd85e0d51",
+          "counts": {
+            "esri": 123,
+            "esri-check": 0,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Любой, кто откроет приложение, может прочитать этот ключ. Используйте ключ, созданный только для этого приложения, с низким лимитом запроса или оставьте его пустым. Экспорт оставляет его.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "sk": {
+          "file": "5980e78f9fea",
+          "counts": {
+            "esri": 122,
+            "esri-check": 1,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Každý, kto otvorí aplikáciu, si môže prečítať tento kľúč. Použite kľúč vyrobený len pre túto aplikáciu, s nízkym limitom požiadavky, alebo nechať prázdny. Nastavenia exportu ho vynechajú.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "sl": {
+          "file": "f85ba4652c73",
+          "counts": {
+            "esri": 121,
+            "esri-check": 1,
+            "community": 0,
+            "manual": 0,
+            "existing": 1,
+            "machine": 1,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "goto": {
+              "t": "Povečaj na",
+              "src": "existing",
+              "h": "0a0075fdea0c"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Vsak, ki odpre aplikacijo, lahko prebere ta ključ. Uporabite ključ, ki je narejen samo za to aplikacijo, z nizko omejitvijo zahteve, ali pa pustite prazno. Nastavitve izvoz ga ne vsebujejo.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
+        },
+        "sr": {
+          "file": "9f759937ac6f",
+          "counts": {
+            "esri": 121,
+            "esri-check": 1,
+            "community": 0,
+            "manual": 0,
+            "existing": 0,
+            "machine": 2,
+            "stale": 0,
+            "missing": 1
+          },
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Svako ko otvori aplikaciju može da pročita ovaj ključ. Koristite ključ napravljen samo za ovu aplikaciju, sa ograničenjem niskog zahteva, ili ostavite prazan. Izvoz postavki ga izostavlja.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            },
             "presetName": {
               "t": "Preset name",
               "src": "machine",
@@ -3418,18 +3590,23 @@
           }
         },
         "sv": {
-          "file": "7d75e0c8ce3e",
+          "file": "9813339b8b03",
           "counts": {
             "esri": 119,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 4,
+            "machine": 5,
             "stale": 0,
             "missing": 1
           },
           "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Den som öppnar appen kan läsa denna nyckel. Använd en nyckel gjord för denna app endast, med en låg förfrågan gräns, eller lämna den tom. Inställningar export lämnar ut det.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            },
             "enableMasterOpacity": {
               "t": "Master opacity slider (header)",
               "src": "machine",
@@ -3453,14 +3630,14 @@
           }
         },
         "th": {
-          "file": "1960f33210e7",
+          "file": "07df05f5ae28",
           "counts": {
             "esri": 114,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 2,
-            "machine": 6,
+            "machine": 7,
             "stale": 0,
             "missing": 1
           },
@@ -3474,6 +3651,11 @@
               "t": "เลือกชั้นข้อมูลที่จะแสดงผลสำหรับผู้ใช้",
               "src": "existing",
               "h": "43b6d47bcdd3"
+            },
+            "layerNameMtKeyNote": {
+              "t": "ใครก็ตามที่เปิดแอพสามารถอ่านกุญแจนี้ได้ ใช้กุญแจที่ถูกสร้างสําหรับโปรแกรมนี้เท่านั้น โดยจํากัดการร้องขอต่ํา หรือปล่อยว่างไว้ การส่งออกค่าต่าง ๆ จะออกไป",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "enableAddLayer": {
               "t": "เพิ่มเลเยอร์จากที่อยู่ URL (ส่วนหัว)",
@@ -3508,14 +3690,14 @@
           }
         },
         "tr": {
-          "file": "567cafdbbf2c",
+          "file": "395651f6e813",
           "counts": {
             "esri": 119,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 3,
+            "machine": 4,
             "stale": 0,
             "missing": 1
           },
@@ -3524,6 +3706,11 @@
               "t": "LibreTranslate server for untranslated names (optional)",
               "src": "machine",
               "h": "9d36c626a00b"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Uygulamayı açan herkes bu anahtarı okuyabilirsiniz. Bu uygulama için sadece düşük bir istek sınırı ile yapılan bir anahtar kullanın veya boş bırakın. Ayarlar ihracat onu terk eder.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "presetName": {
               "t": "Preset name",
@@ -3538,14 +3725,14 @@
           }
         },
         "zh-cn": {
-          "file": "3543ed9bc5ec",
+          "file": "bab18dc65caf",
           "counts": {
             "esri": 114,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 8,
+            "machine": 9,
             "stale": 0,
             "missing": 1
           },
@@ -3559,6 +3746,11 @@
               "t": "在批量选项中添加“ 输出层列表( CSV) ”",
               "src": "machine",
               "h": "a2547b86d5d2"
+            },
+            "layerNameMtKeyNote": {
+              "t": "任何打开应用程序的人都可以读取这个密钥. 仅使用为此应用程序制作的按键, 且请求限额低, 或留空 。 设置导出它 。",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverridesBad": {
               "t": "尚未有效的 JSON; 保存最后一个有效的版本 。",
@@ -3598,28 +3790,34 @@
           }
         },
         "uk": {
-          "file": "19d109a09bef",
+          "file": "e054b0721a34",
           "counts": {
             "esri": 123,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
-          "entries": {}
+          "entries": {
+            "layerNameMtKeyNote": {
+              "t": "Будь-який, хто відкриває додаток, може прочитати цей ключ. Використовуйте ключ, виготовлений для цього додатка тільки, з низьким лімітом запиту або залиште його порожнім. Настроювання експортних листків.",
+              "src": "machine",
+              "h": "a2c609fbc116"
+            }
+          }
         },
         "vi": {
-          "file": "c8d3f98e02ce",
+          "file": "7711065c8284",
           "counts": {
             "esri": 121,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 1,
-            "machine": 0,
+            "machine": 1,
             "stale": 0,
             "missing": 1
           },
@@ -3628,18 +3826,23 @@
               "t": "Vùng hiển thị",
               "src": "existing",
               "h": "aaf60ef35693"
+            },
+            "layerNameMtKeyNote": {
+              "t": "Bất cứ ai mở ứng dụng đều có thể đọc được chìa khóa này. Dùng chìa khóa làm cho ứng dụng này, với giới hạn yêu cầu thấp, hoặc để trống. Thiết lập xuất khẩu nó ra ngoài.",
+              "src": "machine",
+              "h": "a2c609fbc116"
             }
           }
         },
         "zh-hk": {
-          "file": "9b2abc9d2073",
+          "file": "68bf76e97a45",
           "counts": {
             "esri": 116,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 7,
+            "machine": 8,
             "stale": 0,
             "missing": 1
           },
@@ -3648,6 +3851,11 @@
               "t": "在批量選項中加入「 匯出層面清單( CSV) 」",
               "src": "machine",
               "h": "a2547b86d5d2"
+            },
+            "layerNameMtKeyNote": {
+              "t": "任何打開應用程式的人都可以讀取這把鑰匙. 只使用為此應用程式制成的按鍵, 但要求限制低, 或是留空 。 設定匯出不包含它 。",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverridesBad": {
               "t": "尚未有效的 JSON; 最後有效的版本被保留 。",
@@ -3682,14 +3890,14 @@
           }
         },
         "zh-tw": {
-          "file": "9b2abc9d2073",
+          "file": "68bf76e97a45",
           "counts": {
             "esri": 116,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 7,
+            "machine": 8,
             "stale": 0,
             "missing": 1
           },
@@ -3698,6 +3906,11 @@
               "t": "在批量選項中加入「 匯出層面清單( CSV) 」",
               "src": "machine",
               "h": "a2547b86d5d2"
+            },
+            "layerNameMtKeyNote": {
+              "t": "任何打開應用程式的人都可以讀取這把鑰匙. 只使用為此應用程式制成的按鍵, 但要求限制低, 或是留空 。 設定匯出不包含它 。",
+              "src": "machine",
+              "h": "a2c609fbc116"
             },
             "layerNameOverridesBad": {
               "t": "尚未有效的 JSON; 最後有效的版本被保留 。",

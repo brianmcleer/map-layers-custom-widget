@@ -2,6 +2,13 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.55.0 (2026-12-10)
+
+- Added: **Keep top-level groups open** (`openTopLevelGroups`, under Enhanced options, on by default). The widget has always opened every top-level group when the list loads and whenever a group is switched on or off, whatever "Expand all layers by default" says. Turn the switch off and groups start closed, as in Esri's Map Layers widget (unless "Expand all layers by default" is on), and stay open or closed as the user leaves them. A nested group still opens when it is switched on. Asked for on Esri Community.
+- Included in settings export and import.
+- Tests: `tests/group-open.test.cjs`.
+- Not checked in a running app.
+
 ## 1.54.1 (2026-12-04)
 
 Esri check against Experience Builder 1.22 (Maps SDK for JavaScript 5.2). No new features.

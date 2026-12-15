@@ -7,6 +7,14 @@
 */
 import * as reactiveUtils from 'esri/core/reactiveUtils'
 
+// Whether the widget keeps top-level groups open. On unless the app turns
+// "Open top-level groups" off (openTopLevelGroups === false); then groups start
+// as the list builds them (closed, as in Esri's widget, unless "Expand all
+// layers" is on) and stay as the user leaves them. Added in 1.55.0.
+export function keepTopLevelGroupsOpen (w: any): boolean {
+    return w?.props?.config?.openTopLevelGroups !== false
+}
+
 // Watches the map's top-level layer collection. When a layer is added there
 // at runtime (e.g. dragged out of a group), promote it so the whitelist
 // filter does not hide it, and reveal it in the current list immediately.
@@ -64,7 +72,7 @@ export function setLayerVisibilityWatchers (w: any, layerList: any) {
 
 // Function to ensure top-level groups are expanded (for Enterprise authentication)
 export function ensureTopLevelGroupsExpanded (w: any, items: any) {
-    if (!items) return;
+    if (!items || !keepTopLevelGroupsOpen(w)) return;
 
     items.forEach(item => {
         // Set top-level group layers to always be expanded
@@ -127,10 +135,11 @@ export function findListItemByLayer (w: any, items: any, layer: any): any {
 // New recursive function to watch all items including nested ones
 export function watchLayerItemsVisibility (w: any, items: any, isTopLevel: boolean = true) {
     if (!items) return;
+    const keepOpen = keepTopLevelGroupsOpen(w)
 
     items.forEach(item => {
         // Set top-level group layers to always be expanded
-        if (isTopLevel && item.children && item.children.length > 0) {
+        if (keepOpen && isTopLevel && item.children && item.children.length > 0) {
             item.open = true;
         }
 
@@ -150,8 +159,9 @@ export function watchLayerItemsVisibility (w: any, items: any, isTopLevel: boole
                     w.ensureAncestorsVisible(item.layer);
                 }
                 // For top-level group layers: always keep them expanded regardless of visibility
+                // (left alone when "Open top-level groups" is off)
                 if (isTopLevel && item.children && item.children.length > 0) {
-                    item.open = true;
+                    if (keepOpen) item.open = true;
                 }
                 // For nested group layers: expand when turned on, collapse when turned off
                 else if (item.children && item.children.length > 0 && !isTopLevel) {
@@ -172,8 +182,9 @@ export function watchLayerItemsVisibility (w: any, items: any, isTopLevel: boole
 
             const itemHandle = reactiveUtils.watch(() => item.visible, (visible) => {
                 // For top-level group layers: always keep them expanded
+                // (left alone when "Open top-level groups" is off)
                 if (isTopLevel) {
-                    item.open = true;
+                    if (keepOpen) item.open = true;
                 }
                 // For nested group layers: expand/collapse based on visibility
                 else {

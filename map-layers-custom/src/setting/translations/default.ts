@@ -29,6 +29,7 @@ export default {
   enhancedOptionsLabel: 'Enhanced options',
   enhancedOptionsDesc: 'Extra features added by this custom Map Layers widget.',
   autoShowParentLayers: 'Turn on parent groups when a layer is checked on',
+  openTopLevelGroups: 'Keep top-level groups open',
   soloLayer: 'Add a "Show only this layer" action',
   enablePickOneGroups: 'Pick one layer per group (radio buttons)',
   pickOneGroupsLabel: 'Groups that allow one layer at a time',
